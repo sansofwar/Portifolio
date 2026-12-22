@@ -13,10 +13,11 @@ import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { FlipOsCard } from "@/components/FlipOsCard";
 import { Header } from "@/components/Header";
 import { HeroShortcutButton } from "@/components/HeroShortcutButton";
+import { InteractiveLab } from "@/components/InteractiveLab";
+import { ProjectsShowcase } from "@/components/ProjectsShowcase";
 import { ReadingProgressBar } from "@/components/ReadingProgressBar";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { SpotlightCard } from "@/components/SpotlightCard";
-import { SystemsBentoGrid } from "@/components/SystemsBentoGrid";
 import { portfolioConfig } from "@/config/portfolio";
 
 export default function HomePage() {
@@ -43,35 +44,37 @@ export default function HomePage() {
       </div>
 
       <main className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
-        <section className="pt-14 pb-16 sm:pt-22 sm:pb-24">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2.5 rounded-full border border-[var(--accent-primary)]/35 bg-[var(--accent-primary-soft)] px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-wide text-[var(--accent-primary)]">
-              <span className="relative flex h-2 w-2">
-                <span className="live-pulse-ring absolute inline-flex h-full w-full rounded-full bg-[var(--accent-primary)]" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent-primary)]" />
+        <section className="pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-18">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-primary)]/35 bg-[var(--accent-primary-soft)] px-3 py-1 font-mono text-[11px] font-medium tracking-wide text-[var(--accent-primary)]">
+                <span className="relative flex h-2 w-2">
+                  <span className="live-pulse-ring absolute inline-flex h-full w-full rounded-full bg-[var(--accent-primary)]" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent-primary)]" />
+                </span>
+                Aberto para novos projetos • GS Group
               </span>
-              Aberto para novos projetos • GS Group
-            </span>
 
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
-              Sistemas Web Sob Medida &amp; Sites de Alta Conversão
-            </span>
-          </div>
-
-          <div className="mt-8 flex items-center gap-4">
-            <div
-              aria-hidden="true"
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] font-display text-lg font-extrabold tracking-tight text-[var(--text-primary)]"
-            >
-              {portfolioConfig.monogram}
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                Sistemas Web Sob Medida &amp; Sites de Alta Conversão
+              </span>
             </div>
-            <p className="font-mono text-xs text-[var(--text-secondary)]">
-              <strong className="font-semibold text-[var(--text-primary)]">Samuel Vitor</strong>,
-              Fundador &amp; CEO da GS Group
-            </p>
+
+            <div className="flex items-center gap-2.5">
+              <div
+                aria-hidden="true"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] font-display text-sm font-extrabold tracking-tight text-[var(--text-primary)]"
+              >
+                {portfolioConfig.monogram}
+              </div>
+              <p className="font-mono text-xs text-[var(--text-secondary)]">
+                <strong className="font-semibold text-[var(--text-primary)]">Samuel Vitor</strong>,
+                Fundador &amp; CEO da GS Group
+              </p>
+            </div>
           </div>
 
-          <h1 className="mt-7 max-w-4xl font-display text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-[var(--text-primary)] sm:text-5xl lg:text-[3.75rem]">
+          <h1 className="mt-6 max-w-5xl font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] text-[var(--text-primary)] sm:text-4xl lg:text-[46px] xl:text-[50px]">
             Chega de planilha travada e site invisível. Eu transformo sua operação em{" "}
             <span className="bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-indigo)] bg-clip-text text-transparent">
               sistema sob medida
@@ -80,17 +83,17 @@ export default function HomePage() {
             <span className="text-[var(--accent-primary)]">vendas</span>.
           </h1>
 
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base lg:text-[17px]">
             À frente da{" "}
             <strong className="font-semibold text-[var(--text-primary)]">GS Group</strong>,
             desenho sites rápidos feitos para converter e sistemas web moldados exatamente para a
             rotina real da sua equipe, sem mensalidade presa a ferramentas engessadas.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-3.5">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <a
               href="#especialidade"
-              className="group inline-flex items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 py-3 text-sm font-semibold text-[#06130D] transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
+              className="group inline-flex items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 py-2.5 text-sm font-semibold text-[#06130D] transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
             >
               <span>Ver como resolvemos na prática</span>
               <ArrowDown
@@ -101,7 +104,7 @@ export default function HomePage() {
 
             <a
               href="#sistemas"
-              className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-5 py-3 text-sm font-semibold text-[var(--text-primary)] transition-colors duration-200 hover:border-[var(--accent-primary)]/60 hover:bg-[var(--surface-elevated)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
+              className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors duration-200 hover:border-[var(--accent-primary)]/60 hover:bg-[var(--surface-elevated)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
             >
               <Layers className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
               <span>Explorar sistemas ao vivo</span>
@@ -110,16 +113,16 @@ export default function HomePage() {
             <HeroShortcutButton />
           </div>
 
-          <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-3.5 md:grid-cols-3 lg:mt-10">
             {portfolioConfig.heroProofs.map((proof, idx) => (
-              <SpotlightCard key={proof.title} className="p-5">
+              <SpotlightCard key={proof.title} className="p-4 sm:p-5">
                 <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-primary)]">
                   0{idx + 1} • Fato real
                 </p>
-                <h2 className="mt-2 font-display text-base font-bold tracking-tight text-[var(--text-primary)]">
+                <h2 className="mt-1.5 font-display text-base font-bold tracking-tight text-[var(--text-primary)]">
                   {proof.title}
                 </h2>
-                <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                <p className="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">
                   {proof.description}
                 </p>
               </SpotlightCard>
@@ -155,14 +158,14 @@ export default function HomePage() {
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-primary)]">
-                  02 / ESPECIALIDADE DA CASA • GS GROUP
+                  02 / PROJETOS &amp; VITRINE SAAS
                 </p>
                 <h2 className="mt-3 max-w-3xl font-display text-3xl font-extrabold leading-tight tracking-[-0.02em] text-[var(--text-primary)] sm:text-4xl">
-                  Sistemas reais funcionando: teste os simuladores abaixo.
+                  Produtos reais no ar: navegue pelas 5 aplicações ao vivo.
                 </h2>
                 <p className="mt-3 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
-                  Clique nos controles dentro de cada card para experimentar o fluxo na prática.
-                  Bases prontas que eliminam meses de espera e entregam resultado rápido.
+                  Do app pessoal Odô com IA multimodal aos sistemas sob medida da GS Group. Cada
+                  demo roda com banco de dados real e pode ser testada em 1 clique.
                 </p>
               </div>
 
@@ -177,7 +180,7 @@ export default function HomePage() {
               </a>
             </div>
 
-            <SystemsBentoGrid />
+            <ProjectsShowcase />
           </ScrollReveal>
         </section>
 
@@ -187,17 +190,19 @@ export default function HomePage() {
         >
           <ScrollReveal>
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-indigo)]">
-              03 / LABORATÓRIO &amp; PROJETOS AUTORAIS
+              03 / LABORATÓRIO INTERATIVO &amp; PROJETOS AUTORAIS
             </p>
             <h2 className="mt-3 max-w-3xl font-display text-3xl font-extrabold leading-tight tracking-[-0.02em] text-[var(--text-primary)] sm:text-4xl">
-              Além dos sistemas comerciais: criatividade, jogos e código aberto.
+              Experimente 3 fluxos reais agora, direto no navegador.
             </h2>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
-              Projetos autorais e parcerias que mostram domínio de produto, ritmo e cuidado
-              obsessivo no acabamento.
+              Teste o recálculo de revisões do Odô, a bancada do Vértice OS e o simulador comercial
+              de ROI sem sair da página. Logo abaixo, projetos autorais e código aberto.
             </p>
 
-            <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <InteractiveLab />
+
+            <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-2">
               <FlipOsCard />
 
               <SpotlightCard

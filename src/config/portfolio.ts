@@ -17,14 +17,22 @@ export interface BottleneckItem {
   ctaLabel: string;
 }
 
+export interface GsSystemMetric {
+  label: string;
+  value: string;
+}
+
 export interface GsSystemItem {
-  id: "vertice" | "aura" | "pulso";
+  id: "odo" | "vertice" | "aura" | "pulso" | "norteclima";
   code: string;
+  badge: string;
   name: string;
+  subtitle: string;
   segment: string;
   painHook: string;
+  metrics: GsSystemMetric[];
   deliverables: string[];
-  url: string | null;
+  url: string;
   whatsappFallbackUrl: string;
 }
 
@@ -88,8 +96,8 @@ export const portfolioConfig = {
   ],
   heroProofs: [
     {
-      title: "3 sistemas prontos para adaptar",
-      description: "Vértice OS, Aura Agenda e Pulso Estoque funcionando na prática.",
+      title: "5 apps e sistemas ao vivo",
+      description: "Odô com IA, Vértice OS, Aura Agenda, Pulso Estoque e NorteClima prontos para testar.",
     },
     {
       title: "100% sob medida e código próprio",
@@ -199,60 +207,129 @@ export const portfolioConfig = {
     },
   ] satisfies BottleneckItem[],
   gsGroup: {
-    siteUrl: readOptionalUrl(process.env.NEXT_PUBLIC_GS_SITE_URL),
+    siteUrl: readOptionalUrl(process.env.NEXT_PUBLIC_GS_SITE_URL) ?? "http://localhost:3001",
     siteFallbackUrl: buildWhatsAppUrl(
       "Olá, Samuel! Quero conhecer melhor os serviços e demos da GS Group."
     ),
     systems: [
       {
+        id: "odo",
+        code: "01",
+        badge: "Carro-chefe • PWA iOS + Android",
+        name: "Odô",
+        subtitle: "Copiloto Automotivo com IA Multimodal",
+        segment: "Automotivo & IA Gemini",
+        painHook:
+          "Controle de revisões em semáforo, abastecimento real em km/L e copiloto Gemini que lê notas fiscais, luzes do painel e hodômetro por foto.",
+        metrics: [
+          { label: "Catálogo + FIPE", value: "53+ / 109" },
+          { label: "Visão IA", value: "Gemini" },
+          { label: "Revenda", value: "PDF" },
+        ],
+        deliverables: [
+          "IA Gemini multimodal: leitura de hodômetro por foto, OCR de notas fiscais e luzes do painel",
+          "53+ carros populares com ficha pronta + 109 marcas reais da Tabela FIPE",
+          "Termômetro de Preço Justo em orçamentos de oficina + Passaporte de Revenda em PDF",
+        ],
+        url: readOptionalUrl(process.env.NEXT_PUBLIC_ODO_DEMO_URL) ?? "http://localhost:3006",
+        whatsappFallbackUrl: buildWhatsAppUrl(
+          "Olá, Samuel! Vi o app Odô com IA no seu portfólio e quero conversar sobre um projeto nesse nível."
+        ),
+      },
+      {
         id: "vertice",
-        code: "OS-2026-0142",
+        code: "02",
+        badge: "Demo interativa ao vivo",
         name: "Vértice OS",
+        subtitle: "Gestão de Ordens de Serviço & Bancada",
         segment: "Assistências Técnicas & Oficinas",
         painHook:
           'Chega de ficha de papel perdida e dezenas de mensagens perguntando "já ficou pronto?".',
-        deliverables: [
-          "Abertura rápida de OS com histórico completo do atendimento",
-          "Evolução visual de status + comprovante imprimível no balcão",
-          "Consulta pública pelo código da OS para dar transparência ao cliente",
+        metrics: [
+          { label: "Etapas", value: "3 estágios" },
+          { label: "Cliente", value: "Consulta OS" },
+          { label: "Saída", value: "Recibo A4" },
         ],
-        url: readOptionalUrl(process.env.NEXT_PUBLIC_VERTICE_OS_URL),
+        deliverables: [
+          "Abertura rápida de OS com histórico completo e orçamento técnico",
+          "Linha visual de progresso em 3 etapas + comprovante imprimível A4",
+          "Consulta pública pelo código da OS com botão direto para WhatsApp",
+        ],
+        url: readOptionalUrl(process.env.NEXT_PUBLIC_VERTICE_OS_URL) ?? "http://localhost:3000",
         whatsappFallbackUrl: buildWhatsAppUrl(
           "Olá, Samuel! Vi o Vértice OS no seu portfólio e quero um sistema assim para meu negócio."
         ),
       },
       {
         id: "aura",
-        code: "AG-2026-0084",
+        code: "03",
+        badge: "Demo interativa ao vivo",
         name: "Aura Agenda",
+        subtitle: "Agendamento Online & Painel da Recepção",
         segment: "Clínicas, Estéticas & Salões",
         painHook:
           "Acabe com o vai-e-volta infinito no WhatsApp para marcar horário e reduza faltas de última hora.",
-        deliverables: [
-          "Agendamento online em 4 passos por serviço, profissional e horário livre",
-          "Código de confirmação (AG-YYYY-NNNN) + lembrete pronto para WhatsApp",
-          "Painel diário da recepção com status em tempo real e zero choque de agenda",
+        metrics: [
+          { label: "Fluxo", value: "4 passos" },
+          { label: "Agenda", value: "Zero choque" },
+          { label: "Lembrete", value: "WhatsApp" },
         ],
-        url: readOptionalUrl(process.env.NEXT_PUBLIC_AURA_AGENDA_URL),
+        deliverables: [
+          "Agendamento online em 4 passos com resumo fixo no mobile",
+          "Código de confirmação (AG-YYYY-NNNN) + lembrete pronto para WhatsApp",
+          "Painel diário da recepção com status em tempo real por profissional",
+        ],
+        url: readOptionalUrl(process.env.NEXT_PUBLIC_AURA_AGENDA_URL) ?? "http://localhost:3002",
         whatsappFallbackUrl: buildWhatsAppUrl(
           "Olá, Samuel! Vi o Aura Agenda no seu portfólio e quero um sistema assim para meu negócio."
         ),
       },
       {
         id: "pulso",
-        code: "PED-2026-0042",
+        code: "04",
+        badge: "Demo interativa ao vivo",
         name: "Pulso Estoque",
+        subtitle: "Controle de Estoque, Pedidos & Reposição",
         segment: "Comércios, Distribuidoras & Lojas",
         painHook:
           "Troque planilhas propensas a erro por saldo real na ponta dos dedos e alerta antes de faltar mercadoria.",
+        metrics: [
+          { label: "Pedidos", value: "Baixa auto" },
+          { label: "Alertas", value: "Mínimo" },
+          { label: "Relatório", value: "CSV" },
+        ],
         deliverables: [
           "Controle de entradas, saídas e baixa automática ao lançar pedidos",
-          "Alertas de estoque mínimo com mensagem pronta de reposição no WhatsApp",
+          "Alertas âmbar de estoque mínimo com pedido de reposição em 1 clique",
           "Histórico auditável de movimentações e exportação rápida em CSV",
         ],
-        url: readOptionalUrl(process.env.NEXT_PUBLIC_PULSO_ESTOQUE_URL),
+        url: readOptionalUrl(process.env.NEXT_PUBLIC_PULSO_ESTOQUE_URL) ?? "http://localhost:3003",
         whatsappFallbackUrl: buildWhatsAppUrl(
           "Olá, Samuel! Vi o Pulso Estoque no seu portfólio e quero um sistema assim para meu negócio."
+        ),
+      },
+      {
+        id: "norteclima",
+        code: "05",
+        badge: "Demo interativa ao vivo",
+        name: "NorteClima",
+        subtitle: "Landing Page Comercial & Simulador ORC",
+        segment: "Climatização, Elétrica & Serviços Locais",
+        painHook:
+          "Transforme visitantes do Google e Instagram em pedidos qualificados no WhatsApp com faixa estimada na hora.",
+        metrics: [
+          { label: "Estimativa", value: "Tempo real" },
+          { label: "Registro", value: "ORC-YYYY" },
+          { label: "Layout", value: "Bento Grid" },
+        ],
+        deliverables: [
+          "Bento Grid de serviços que já pré-seleciona o simulador ao clicar",
+          "Simulador de orçamento instantâneo com protocolo copiável ORC-YYYY-NNNN",
+          "Envio organizado no WhatsApp com serviço, porte, urgência e bairro",
+        ],
+        url: readOptionalUrl(process.env.NEXT_PUBLIC_LANDING_DEMO_URL) ?? "http://localhost:3005",
+        whatsappFallbackUrl: buildWhatsAppUrl(
+          "Olá, Samuel! Vi a landing page NorteClima no seu portfólio e quero uma página de conversão assim."
         ),
       },
     ] satisfies GsSystemItem[],
