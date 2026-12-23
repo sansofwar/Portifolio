@@ -1,4 +1,4 @@
-export interface ProofItem {
+﻿export interface ProofItem {
   title: string;
   description: string;
 }
@@ -57,7 +57,7 @@ function readOptionalUrl(raw?: string): string | null {
 }
 
 function resolveSiteUrl(): string {
-  return readOptionalUrl(process.env.NEXT_PUBLIC_SITE_URL) ?? "http://localhost:3004";
+  return readOptionalUrl(process.env.NEXT_PUBLIC_SITE_URL) ?? "https://samuel-vitor-portfolio.vercel.app";
 }
 
 const WHATSAPP_NUMBER = "5584992038075";
@@ -207,7 +207,7 @@ export const portfolioConfig = {
     },
   ] satisfies BottleneckItem[],
   gsGroup: {
-    siteUrl: readOptionalUrl(process.env.NEXT_PUBLIC_GS_SITE_URL) ?? "http://localhost:3001",
+    siteUrl: readOptionalUrl(process.env.NEXT_PUBLIC_GS_SITE_URL) ?? "https://gs-group-web.vercel.app",
     siteFallbackUrl: buildWhatsAppUrl(
       "Olá, Samuel! Quero conhecer melhor os serviços e demos da GS Group."
     ),
@@ -255,7 +255,7 @@ export const portfolioConfig = {
           "Linha visual de progresso em 3 etapas + comprovante imprimível A4",
           "Consulta pública pelo código da OS com botão direto para WhatsApp",
         ],
-        url: readOptionalUrl(process.env.NEXT_PUBLIC_VERTICE_OS_URL) ?? "http://localhost:3000",
+        url: readOptionalUrl(process.env.NEXT_PUBLIC_VERTICE_OS_URL) ?? "https://vertice-os-gs.vercel.app",
         whatsappFallbackUrl: buildWhatsAppUrl(
           "Olá, Samuel! Vi o Vértice OS no seu portfólio e quero um sistema assim para meu negócio."
         ),
@@ -279,7 +279,7 @@ export const portfolioConfig = {
           "Código de confirmação (AG-YYYY-NNNN) + lembrete pronto para WhatsApp",
           "Painel diário da recepção com status em tempo real por profissional",
         ],
-        url: readOptionalUrl(process.env.NEXT_PUBLIC_AURA_AGENDA_URL) ?? "http://localhost:3002",
+        url: readOptionalUrl(process.env.NEXT_PUBLIC_AURA_AGENDA_URL) ?? "https://aura-agenda-gs.vercel.app",
         whatsappFallbackUrl: buildWhatsAppUrl(
           "Olá, Samuel! Vi o Aura Agenda no seu portfólio e quero um sistema assim para meu negócio."
         ),
@@ -303,7 +303,7 @@ export const portfolioConfig = {
           "Alertas âmbar de estoque mínimo com pedido de reposição em 1 clique",
           "Histórico auditável de movimentações e exportação rápida em CSV",
         ],
-        url: readOptionalUrl(process.env.NEXT_PUBLIC_PULSO_ESTOQUE_URL) ?? "http://localhost:3003",
+        url: readOptionalUrl(process.env.NEXT_PUBLIC_PULSO_ESTOQUE_URL) ?? "https://pulso-estoque-gs.vercel.app",
         whatsappFallbackUrl: buildWhatsAppUrl(
           "Olá, Samuel! Vi o Pulso Estoque no seu portfólio e quero um sistema assim para meu negócio."
         ),
@@ -327,7 +327,7 @@ export const portfolioConfig = {
           "Simulador de orçamento instantâneo com protocolo copiável ORC-YYYY-NNNN",
           "Envio organizado no WhatsApp com serviço, porte, urgência e bairro",
         ],
-        url: readOptionalUrl(process.env.NEXT_PUBLIC_LANDING_DEMO_URL) ?? "http://localhost:3005",
+        url: readOptionalUrl(process.env.NEXT_PUBLIC_LANDING_DEMO_URL) ?? "https://norteclima-gs.vercel.app",
         whatsappFallbackUrl: buildWhatsAppUrl(
           "Olá, Samuel! Vi a landing page NorteClima no seu portfólio e quero uma página de conversão assim."
         ),
