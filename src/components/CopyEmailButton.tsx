@@ -1,82 +1,39 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 
-interface CopyEmailButtonProps {
-  email: string;
-}
-
-export function CopyEmailButton({ email }: CopyEmailButtonProps) {
+export function CopyEmailButton({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => {
-    return () => {
-      if (timerRef.current) {
-        clearTimeout(timerRef.current);
-      }
-    };
-  }, []);
-
-  async function handleCopy() {
-    let success = false;
+  const handleCopy = async () => {
     try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(email);
-        success = true;
-      }
-    } catch {
-      success = false;
-    }
-
-    if (!success) {
-      try {
-        const textarea = document.createElement("textarea");
-        textarea.value = email;
-        textarea.setAttribute("readonly", "");
-        textarea.style.position = "fixed";
-        textarea.style.opacity = "0";
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand("copy");
-        document.body.removeChild(textarea);
-        success = true;
-      } catch {
-        success = false;
-      }
-    }
-
-    if (success) {
+      await navigator.clipboard.writeText(email);
       setCopied(true);
-      if (timerRef.current) {
-        clearTimeout(timerRef.current);
-      }
-      timerRef.current = setTimeout(() => {
-        setCopied(false);
-      }, 2000);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
     }
-  }
+  };
 
   return (
     <button
       type="button"
       onClick={handleCopy}
-      className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 py-2 font-mono text-xs font-medium text-[var(--text-primary)] transition-colors duration-200 hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)] cursor-pointer"
+      aria-label={copied ? "E-mail copiado" : `Copiar e-mail ${email}`}
+      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-[4px] border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-[13px] font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
     >
-      <span aria-live="polite" className="inline-flex items-center gap-1.5">
-        {copied ? (
-          <>
-            <Check className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
-            <span>Copiado ✓</span>
-          </>
-        ) : (
-          <>
-            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Copiar e-mail</span>
-          </>
-        )}
-      </span>
+      {copied ? (
+        <>
+          <Check className="h-4 w-4 text-[var(--status-ok-text)]" aria-hidden="true" />
+          <span>Copiado</span>
+        </>
+      ) : (
+        <>
+          <Copy className="h-4 w-4 text-[var(--text-muted)]" aria-hidden="true" />
+          <span>Copiar</span>
+        </>
+      )}
     </button>
   );
 }

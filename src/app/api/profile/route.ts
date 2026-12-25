@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { API_PROFILE } from "@/lib/portfolio-api-data";
+import { API_PROFILE, API_SIGNATURE_HEADERS } from "@/lib/portfolio-api-data";
 
 export async function GET() {
   const startedAt = performance.now();
@@ -20,6 +20,7 @@ export async function GET() {
         "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
         "X-Content-Type-Options": "nosniff",
         "X-Response-Time": `${latencyMs}ms`,
+        ...API_SIGNATURE_HEADERS,
       },
     }
   );

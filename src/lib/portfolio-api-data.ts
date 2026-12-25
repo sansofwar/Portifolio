@@ -28,6 +28,11 @@ export interface ApiProjectItem {
   repoUrl: string | null;
 }
 
+export const API_SIGNATURE_HEADERS = {
+  "X-Signature": "samuel-vitor/raccoon-precision",
+  "X-Studio-Craft": "nocturnal-raccoon",
+} as const;
+
 export const API_PROJECT_CATEGORIES: readonly ApiProjectCategory[] = [
   "gs-group",
   "pessoal",
@@ -48,7 +53,7 @@ export const API_ENDPOINTS: readonly ApiEndpointDescriptor[] = [
   {
     method: "GET",
     path: "/api/projects",
-    description: "Lista de projetos reais com filtros opcionais",
+    description: "Lista de produtos reais com filtros opcionais",
     queryParams: ["category (gs-group | pessoal | game)", "slug"],
   },
   {
@@ -77,13 +82,25 @@ const SYSTEM_METADATA: Record<
     slug: "odo",
     category: "pessoal",
     origin: "Autoral",
-    stack: ["Next.js", "TypeScript", "Prisma", "SQLite", "Google Gemini API", "OAuth 2.0"],
+    stack: ["Next.js 15", "TypeScript", "Tailwind v4", "Prisma", "Google Gemini API", "PWA"],
+  },
+  vao: {
+    slug: "vao-arquitetura",
+    category: "gs-group",
+    origin: "GS Group",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "GS Design Kit v4"],
   },
   casamare: {
     slug: "casa-mare",
     category: "gs-group",
     origin: "GS Group",
     stack: ["Next.js", "TypeScript", "Prisma", "SQLite", "Tailwind CSS"],
+  },
+  casabaoshan: {
+    slug: "casa-baoshan",
+    category: "gs-group",
+    origin: "GS Group",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "GS Design Kit"],
   },
   rumo: {
     slug: "rumo-crm",
@@ -113,7 +130,7 @@ const SYSTEM_METADATA: Record<
     slug: "norteclima",
     category: "gs-group",
     origin: "GS Group",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "SEO"],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "SEO Local"],
   },
 };
 
@@ -197,6 +214,7 @@ export const API_PROFILE = Object.freeze({
   headline: portfolioConfig.seo.title,
   summary: portfolioConfig.seo.description,
   location: "Extremoz / Natal, RN, Brasil",
+  signature: "Curiosidade noturna, café passado e código sem atalho.",
   education: Object.freeze({
     course: "Tecnólogo em Análise e Desenvolvimento de Sistemas",
     institution: "Universidade Estácio",
@@ -227,11 +245,13 @@ export const API_PROFILE = Object.freeze({
     whatsappUrl: portfolioConfig.contact.whatsappUrl,
     email: portfolioConfig.contact.email,
     github: portfolioConfig.contact.githubUrl,
+    linkedin: portfolioConfig.contact.linkedinUrl,
   }),
   links: Object.freeze({
     portfolio: portfolioConfig.siteUrl,
     gsGroup: portfolioConfig.gsGroup.siteUrl,
     github: portfolioConfig.contact.githubUrl,
+    linkedin: portfolioConfig.contact.linkedinUrl,
   }),
 });
 

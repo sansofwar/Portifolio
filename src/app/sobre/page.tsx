@@ -1,272 +1,150 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  ArrowUpRight,
-  Code2,
-  Cpu,
-  GraduationCap,
-  MessageCircle,
-  Users,
-  Wrench,
-} from "lucide-react";
-import { BrandEmblem } from "@/components/BrandEmblem";
-import { CommandPaletteLoader } from "@/components/CommandPaletteLoader";
-import { Header } from "@/components/Header";
-import { SpotlightCard } from "@/components/SpotlightCard";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { portfolioConfig } from "@/config/portfolio";
-import { getApiProfile } from "@/lib/portfolio-api-data";
+import { API_PROFILE } from "@/lib/portfolio-api-data";
+import { getMediaAvailability } from "@/lib/media-slots";
+import { MediaSlot } from "@/components/MediaSlot";
 
 export const metadata: Metadata = {
-  title: "Sobre Samuel Vitor & GS Group",
+  title: "Sobre | Samuel Vitor · GS Group",
   description:
-    "Trajetória real de Samuel Vitor da indústria para a tecnologia, co-fundação da GS Group com Gabriel e Victor, stack técnica e princípios de engenharia.",
+    "Trajetória de Samuel Vitor, da manutenção industrial à engenharia web em Next.js, TypeScript, Prisma e IA à frente da GS Group.",
   alternates: {
     canonical: "/sobre",
   },
 };
 
-const PRINCIPLES = [
-  {
-    title: "Código próprio sem amarras",
-    description:
-      "Cada sistema é construído para a rotina real da equipe, sem depender de mensalidades presas a plataformas engessadas.",
-  },
-  {
-    title: "Velocidade no celular primeiro",
-    description:
-      "Interfaces leves, contraste nítido e alvos de toque confortáveis para quem resolve o trabalho no telefone ou no balcão.",
-  },
-  {
-    title: "Sem promessas infladas",
-    description:
-      "Escopo claro, prazo realista e produtos navegáveis que provam valor na prática antes de qualquer discurso.",
-  },
-] as const;
-
-const TEAM_MEMBERS = [
-  {
-    name: "Samuel Vitor",
-    role: "Co-fundador & CEO",
-    focus: "Produto, visão comercial, arquitetura front-end e entregas sob medida.",
-  },
-  {
-    name: "Gabriel (Hama Sakis)",
-    role: "Engenharia de Software",
-    focus: "Desenvolvimento full-stack, qualidade técnica e polimento do jogo autoral Flip OS.",
-  },
-  {
-    name: "Victor",
-    role: "Infraestrutura & Operação",
-    focus: "Ambiente, estabilidade, redes e sustentação dos sistemas publicados.",
-  },
-] as const;
-
 export default function SobrePage() {
-  const profile = getApiProfile();
+  const media = getMediaAvailability();
 
   return (
-    <div id="topo" className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)]">
-      <CommandPaletteLoader />
-      <Header />
+    <div className="mx-auto w-full max-w-[1320px] px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+      <Link
+        href="/"
+        className="font-mono-tech inline-flex min-h-[44px] items-center gap-2 text-[13px] font-bold text-[var(--text-secondary)] hover:text-[var(--accent)]"
+      >
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+        <span>Voltar ao início</span>
+      </Link>
 
-      <main className="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-14">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link
-            href="/"
-            className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)]/60 hover:text-[var(--text-primary)]"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Voltar para início</span>
-          </Link>
-
-          <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-[11px] text-[var(--text-secondary)]">
-            <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
-              GET
-            </span>
-            <span>/sobre</span>
-            <span className="text-[var(--accent-primary)]">200 OK</span>
+      <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <span className="font-mono-tech text-[12px] font-bold uppercase tracking-[0.06em] text-[var(--accent)]">
+            PERFIL EDITORIAL · GS GROUP
           </span>
-        </div>
+          <h1 className="font-display mt-2 text-balance text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[var(--text-primary)]">
+            Disciplina de chão de fábrica aplicada à engenharia web.
+          </h1>
+          <p className="mt-5 text-[16px] leading-relaxed text-[var(--text-secondary)]">
+            Minha trajetória começou na manutenção e montagem industrial, atuando como mecânico
+            e encanador industrial. Na prática, esse ambiente ensina a respeitar prazo, método e
+            responsabilidade técnica. Hoje aplico essa mesma base na transição para a área de
+            tecnologia, cursando Análise e Desenvolvimento de Sistemas (ADS) e construindo
+            software todos os dias.
+          </p>
+          <p className="mt-4 text-[16px] leading-relaxed text-[var(--text-secondary)]">
+            À frente da GS Group, trabalho junto aos meus sócios Gabriel (engenharia de software
+            e arquitetura) e Victor (infraestrutura, deploy e segurança). Nosso foco é objetivo:
+            tirar pequenas empresas de planilhas travadas e fichas de papel com sites leves e
+            sistemas sob medida que a equipe realmente usa.
+          </p>
 
-        <section className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-8">
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-primary)]">
-              TRAJETÓRIA &amp; VISÃO
-            </p>
-            <h1 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-[var(--text-primary)] sm:text-4xl lg:text-[42px]">
-              Da disciplina do chão de fábrica aos sistemas sob medida.
-            </h1>
-
-            <div className="mt-5 space-y-4 text-base leading-relaxed text-[var(--text-secondary)]">
-              <p>
-                Minha base profissional veio da indústria, atuando como mecânico e encanador
-                industrial. Essa rotina me ensinou organização de processo, cuidado com prazo e foco
-                em resolver problemas reais sem enrolação.
-              </p>
-              <p>
-                Em paralelo à formação em{" "}
-                <strong className="font-semibold text-[var(--text-primary)]">
-                  {profile.education.course}
-                </strong>{" "}
-                ({profile.education.institution}), co-fundei a{" "}
-                <strong className="font-semibold text-[var(--text-primary)]">GS Group</strong> para
-                construir sites rápidos orientados à conversão e sistemas web sob medida para
-                negócios reais.
-              </p>
-              <p>
-                Sigo aberto tanto a novos projetos sob medida pela GS Group quanto a oportunidades
-                na área de TI onde possa somar com execução prática e mentalidade de produto.
-              </p>
-            </div>
-          </div>
-
-          <SpotlightCard className="p-6 lg:col-span-4">
-            <div className="flex flex-col gap-3">
-              <BrandEmblem size="lg" priority />
-              <div>
-                <p className="font-display text-base font-bold text-[var(--text-primary)]">
-                  {profile.name}
-                </p>
-                <p className="font-mono text-xs text-[var(--accent-primary)]">{profile.role}</p>
-              </div>
-            </div>
-
-            <dl className="mt-5 space-y-3 border-t border-[var(--border)] pt-4 text-xs">
-              <div>
-                <dt className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
-                  Localização
-                </dt>
-                <dd className="mt-0.5 font-medium text-[var(--text-primary)]">{profile.location}</dd>
-              </div>
-              <div>
-                <dt className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
-                  <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Formação</span>
-                </dt>
-                <dd className="mt-0.5 font-medium text-[var(--text-primary)]">
-                  {profile.education.course} ({profile.education.status})
+          <div className="mt-8 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
+            <span className="font-mono-tech text-[12px] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)]">
+              Stack de engenharia
+            </span>
+            <dl className="mt-4 divide-y divide-[var(--border)] border-t border-[var(--border)] text-[14px]">
+              <div className="flex flex-col justify-between gap-1 py-3 sm:flex-row sm:items-center">
+                <dt className="font-mono-tech font-bold text-[var(--text-muted)]">Front-end</dt>
+                <dd className="text-[var(--text-primary)]">
+                  {API_PROFILE.stack.frontend.join(" · ")}
                 </dd>
               </div>
-              <div>
-                <dt className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
-                  Disponibilidade
+              <div className="flex flex-col justify-between gap-1 py-3 sm:flex-row sm:items-center">
+                <dt className="font-mono-tech font-bold text-[var(--text-muted)]">Back-end</dt>
+                <dd className="text-[var(--text-primary)]">
+                  {API_PROFILE.stack.backend.join(" · ")}
+                </dd>
+              </div>
+              <div className="flex flex-col justify-between gap-1 py-3 sm:flex-row sm:items-center">
+                <dt className="font-mono-tech font-bold text-[var(--text-muted)]">
+                  IA &amp; Automação
                 </dt>
-                <dd className="mt-0.5 text-[var(--text-secondary)]">
-                  {profile.availability.label}
+                <dd className="text-[var(--text-primary)]">
+                  {API_PROFILE.stack.aiAndAutomation.join(" · ")}
+                </dd>
+              </div>
+              <div className="flex flex-col justify-between gap-1 py-3 sm:flex-row sm:items-center">
+                <dt className="font-mono-tech font-bold text-[var(--text-muted)]">Formação</dt>
+                <dd className="text-[var(--text-primary)]">
+                  {API_PROFILE.education.course} ({API_PROFILE.education.institution})
                 </dd>
               </div>
             </dl>
+          </div>
+        </div>
 
-            <div className="mt-5 flex flex-col gap-2">
+        <div className="flex flex-col gap-5 lg:col-span-5">
+          <div className="overflow-hidden rounded-[4px] border border-[var(--border)] bg-[var(--surface)] p-4">
+            <MediaSlot
+              slot="samuel-retrato-editorial.png"
+              available={media["samuel-retrato-editorial.png"]}
+              alt="Retrato editorial de Samuel Vitor"
+              aspectClass="aspect-[3/4]"
+              label="RETRATO 3:4 · SAMUEL VITOR"
+              caption="Slot pronto para foto editorial em fundo mineral claro."
+              className="rounded-[4px]"
+            />
+          </div>
+
+          <div className="overflow-hidden rounded-[4px] border border-[var(--border)] bg-[var(--surface)] p-4">
+            <MediaSlot
+              slot="case-gs-ecossistema-capa.png"
+              available={media["case-gs-ecossistema-capa.png"]}
+              alt="Estação de engenharia da GS Group"
+              aspectClass="aspect-video"
+              label="ECOSSISTEMA GS GROUP · 16:9"
+              caption="Ambiente de engenharia editorial da GS Group."
+              className="rounded-[4px]"
+            />
+          </div>
+
+          <div className="flex items-center gap-4 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] p-5">
+            <div className="w-[104px] shrink-0 overflow-hidden rounded-[4px]">
+              <MediaSlot
+                slot="guaxinim-emblema-editorial.png"
+                available={media["guaxinim-emblema-editorial.png"]}
+                alt="Selo editorial do guaxinim, assinatura de Samuel Vitor"
+                aspectClass="aspect-square"
+                label="SELO"
+                compact
+                variant="stamp"
+                imgClassName="h-full w-full object-contain p-2"
+              />
+            </div>
+            <div>
+              <span className="font-mono-tech text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--accent)]">
+                Nota de bastidor
+              </span>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-[var(--text-secondary)]">
+                Curiosidade noturna, café passado e código sem atalho. Se você notar um guaxinim
+                discreto por aqui, é a assinatura silenciosa de quem prefere resolver cada projeto
+                no detalhe.
+              </p>
               <a
                 href={portfolioConfig.contact.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 text-xs font-semibold text-[var(--accent-primary-foreground)] transition-opacity hover:opacity-90"
+                className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 rounded-[4px] bg-[var(--accent)] px-4 text-[13px] font-semibold text-[var(--accent-foreground)] hover:bg-[var(--accent-hover)]"
               >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                <span>Chamar no WhatsApp</span>
+                <span>Conversar no WhatsApp</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
-              <Link
-                href="/api-docs"
-                className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-4 font-mono text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]/60"
-              >
-                <span>Ver GET /api/profile</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
             </div>
-          </SpotlightCard>
-        </section>
-
-        <section className="mt-12 border-t border-[var(--border)] pt-10">
-          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-primary)]">
-            <Users className="h-4 w-4" aria-hidden="true" />
-            <span>GS Group</span>
           </div>
-          <h2 className="mt-2 font-display text-2xl font-extrabold text-[var(--text-primary)]">
-            Quem constrói junto comigo
-          </h2>
-
-          <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
-            {TEAM_MEMBERS.map((member) => (
-              <SpotlightCard key={member.name} className="p-5">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-primary)]">
-                  {member.role}
-                </p>
-                <h3 className="mt-1.5 font-display text-lg font-bold text-[var(--text-primary)]">
-                  {member.name}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  {member.focus}
-                </p>
-              </SpotlightCard>
-            ))}
-          </div>
-        </section>
-
-        <section className="mt-12 border-t border-[var(--border)] pt-10">
-          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-indigo)]">
-            <Cpu className="h-4 w-4" aria-hidden="true" />
-            <span>Stack &amp; Ferramentas</span>
-          </div>
-          <h2 className="mt-2 font-display text-2xl font-extrabold text-[var(--text-primary)]">
-            Base técnica usada em produção
-          </h2>
-
-          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { label: "Front-end", items: profile.stack.frontend },
-              { label: "Back-end & Dados", items: profile.stack.backend },
-              { label: "IA & Automação", items: profile.stack.aiAndAutomation },
-              { label: "Fluxo & Deploy", items: profile.stack.tools },
-            ].map((group) => (
-              <div
-                key={group.label}
-                className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5"
-              >
-                <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
-                  <Code2 className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
-                  <span>{group.label}</span>
-                </p>
-                <ul className="mt-3 flex flex-wrap gap-1.5">
-                  {group.items.map((tech) => (
-                    <li
-                      key={tech}
-                      className="rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono text-xs text-[var(--text-primary)]"
-                    >
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="mt-12 border-t border-[var(--border)] pt-10">
-          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-primary)]">
-            <Wrench className="h-4 w-4" aria-hidden="true" />
-            <span>Princípios de engenharia</span>
-          </div>
-
-          <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
-            {PRINCIPLES.map((item, idx) => (
-              <SpotlightCard key={item.title} className="p-5">
-                <span className="font-mono text-xs font-semibold text-[var(--accent-primary)]">
-                  0{idx + 1}
-                </span>
-                <h3 className="mt-2 font-display text-base font-bold text-[var(--text-primary)]">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  {item.description}
-                </p>
-              </SpotlightCard>
-            ))}
-          </div>
-        </section>
-      </main>
+        </div>
+      </div>
     </div>
   );
 }

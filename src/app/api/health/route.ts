@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { API_ENDPOINTS, API_PROJECTS } from "@/lib/portfolio-api-data";
+import { API_ENDPOINTS, API_PROJECTS, API_SIGNATURE_HEADERS } from "@/lib/portfolio-api-data";
 
 const PROCESS_STARTED_AT = Date.now();
 
@@ -32,6 +32,7 @@ export async function GET() {
         "Cache-Control": "no-store",
         "X-Content-Type-Options": "nosniff",
         "X-Response-Time": `${latencyMs}ms`,
+        ...API_SIGNATURE_HEADERS,
       },
     }
   );

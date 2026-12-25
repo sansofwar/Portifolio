@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
+  API_SIGNATURE_HEADERS,
   buildContactWhatsAppUrl,
   generateContactProtocol,
   sanitizeText,
@@ -149,6 +150,7 @@ export async function POST(request: NextRequest) {
         "Cache-Control": "no-store",
         "X-Content-Type-Options": "nosniff",
         "X-Response-Time": `${latencyMs}ms`,
+        ...API_SIGNATURE_HEADERS,
       },
     }
   );

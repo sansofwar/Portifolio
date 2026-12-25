@@ -1,12 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Inter, Space_Mono } from "next/font/google";
 import { portfolioConfig } from "@/config/portfolio";
+import { hasPublicImage } from "@/lib/media-slots";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { CommandPalette } from "@/components/CommandPalette";
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
   weight: ["600", "700", "800"],
-  variable: "--font-plus-jakarta",
+  variable: "--font-bricolage-grotesque",
   display: "swap",
 });
 
@@ -17,94 +22,78 @@ const inter = Inter({
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const spaceMono = Space_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains-mono",
+  weight: ["400", "700"],
+  variable: "--font-space-mono",
   display: "swap",
 });
 
+const THEME_INIT_SCRIPT = `(function(){try{var k="portfolio-samuel-theme";var p=localStorage.getItem(k);var r=p==="light"||p==="dark"?p:(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=r;}catch(e){}})();`;
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#E6E9EE" },
+    { media: "(prefers-color-scheme: dark)", color: "#14171D" },
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(portfolioConfig.siteUrl),
-  title: {
-    default: portfolioConfig.seo.title,
-    template: "%s | Samuel Vitor",
-  },
+  title: portfolioConfig.seo.title,
   description: portfolioConfig.seo.description,
-  authors: [{ name: portfolioConfig.name, url: portfolioConfig.contact.githubUrl }],
-  creator: portfolioConfig.name,
-  keywords: [
-    "Samuel Vitor",
-    "GS Group",
-    "Sistemas Sob Medida",
-    "Sites de Alta Conversão",
-    "Vértice OS",
-    "Aura Agenda",
-    "Pulso Estoque",
-    "Flip OS",
-    "Portfólio",
-  ],
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    url: "/",
-    siteName: portfolioConfig.name,
+    url: portfolioConfig.siteUrl,
+    siteName: `${portfolioConfig.name} · ${portfolioConfig.company}`,
     title: portfolioConfig.seo.title,
     description: portfolioConfig.seo.description,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: portfolioConfig.seo.title,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: portfolioConfig.seo.title,
     description: portfolioConfig.seo.description,
-  },
-  robots: {
-    index: true,
-    follow: true,
+    images: ["/opengraph-image"],
   },
 };
-
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#090A0F" },
-    { media: "(prefers-color-scheme: light)", color: "#FAF9F6" },
-  ],
-};
-
-const themeInitScript = `
-(function () {
-  try {
-    var key = "samuel-portfolio-theme";
-    var stored = localStorage.getItem(key);
-    if (stored === "light") {
-      document.documentElement.classList.remove("dark");
-    } else {
-      document.documentElement.classList.add("dark");
-    }
-  } catch (e) {
-    document.documentElement.classList.add("dark");
-  }
-})();
-`;
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const hasRaccoonEmblem = hasPublicImage("guaxinim-emblema-editorial.png");
+
   return (
     <html
       lang="pt-BR"
       suppressHydrationWarning
-      className={`dark ${plusJakartaSans.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${bricolage.variable} ${inter.variable} ${spaceMono.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="min-h-screen antialiased">
-        {children}
+      <body className="min-h-[100dvh] bg-[var(--bg)] text-[var(--text-primary)] antialiased">
+        <ThemeProvider>
+          <Header />
+          <main>{children}</main>
+          <Footer hasRaccoonEmblem={hasRaccoonEmblem} />
+          <CommandPalette />
+        </ThemeProvider>
       </body>
     </html>
   );

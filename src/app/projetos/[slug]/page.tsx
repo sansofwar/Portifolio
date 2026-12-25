@@ -1,263 +1,178 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowLeft,
-  ArrowUpRight,
-  Check,
-  Code2,
-  ExternalLink,
-  Layers,
-  MessageCircle,
-} from "lucide-react";
-import { CommandPaletteLoader } from "@/components/CommandPaletteLoader";
-import { Header } from "@/components/Header";
-import { ProjectJsonInspector } from "@/components/ProjectJsonInspector";
-import { SpotlightCard } from "@/components/SpotlightCard";
-import { buildWhatsAppUrl, portfolioConfig } from "@/config/portfolio";
-import { getApiProjects } from "@/lib/portfolio-api-data";
-
-interface ProjectPageProps {
-  params: Promise<{ slug: string }>;
-}
-
-const SLUG_TO_SYSTEM_ID: Record<string, (typeof portfolioConfig.gsGroup.systems)[number]["id"]> = {
-  odo: "odo",
-  "casa-mare": "casamare",
-  "rumo-crm": "rumo",
-  "vertice-os": "vertice",
-  "aura-agenda": "aura",
-  "pulso-estoque": "pulso",
-  norteclima: "norteclima",
-};
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { portfolioConfig } from "@/config/portfolio";
+import { API_PROJECTS, API_PROJECTS_BY_SLUG } from "@/lib/portfolio-api-data";
+import { getMediaAvailability } from "@/lib/media-slots";
+import { MediaSlot } from "@/components/MediaSlot";
 
 export function generateStaticParams() {
-  return getApiProjects().map((project) => ({ slug: project.slug }));
+  return API_PROJECTS.map((project) => ({ slug: project.slug }));
 }
 
-export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const { slug } = await params;
-  const project = getApiProjects().find((item) => item.slug === slug);
-
+  const project = API_PROJECTS_BY_SLUG.get(slug);
   if (!project) {
-    return { title: "Projeto não encontrado" };
+    return { title: "Projeto não encontrado | Samuel Vitor" };
   }
-
   return {
-    title: `${project.name} | Estudo de Caso`,
-    description: `${project.subtitle}. ${project.summary}`,
-    alternates: {
-      canonical: `/projetos/${project.slug}`,
-    },
+    title: `${project.name} | Samuel Vitor · GS Group`,
+    description: project.summary,
+    alternates: { canonical: `/projetos/${project.slug}` },
   };
 }
 
-export default async function ProjectCasePage({ params }: ProjectPageProps) {
+export default async function ProjetoDetalhePage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
-  const allProjects = getApiProjects();
-  const project = allProjects.find((item) => item.slug === slug);
-
+  const project = API_PROJECTS_BY_SLUG.get(slug);
   if (!project) {
     notFound();
   }
 
-  const systemId = SLUG_TO_SYSTEM_ID[project.slug];
-  const systemDetails = systemId
-    ? portfolioConfig.gsGroup.systems.find((item) => item.id === systemId)
-    : null;
-
-  const relatedProjects = allProjects.filter((item) => item.slug !== project.slug).slice(0, 3);
-
-  const whatsappHref =
-    systemDetails?.whatsappFallbackUrl ??
-    buildWhatsAppUrl(
-      `Olá, Samuel! Vi o estudo de caso do ${project.name} no seu portfólio e quero conversar sobre um projeto nesse nível.`
-    );
+  const systemItem = portfolioConfig.gsGroup.systems.find((item) => item.slug === slug);
+  const media = getMediaAvailability();
+  const hasPublicUrl = Boolean(project.url && project.url.startsWith("https://"));
+  const primaryHref = hasPublicUrl
+    ? (project.url as string)
+    : (systemItem?.whatsappFallbackUrl ?? portfolioConfig.contact.whatsappUrl);
+  const primaryLabel = hasPublicUrl ? "Abrir sistema no navegador" : "Falar sobre este projeto";
 
   return (
-    <div id="topo" className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)]">
-      <CommandPaletteLoader />
-      <Header />
+    <div className="mx-auto w-full max-w-[1100px] px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px]">
+        <Link
+          href="/#projetos"
+          className="font-mono-tech inline-flex min-h-[44px] items-center gap-1.5 font-bold text-[var(--text-secondary)] hover:text-[var(--accent)]"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <span>Projetos</span>
+        </Link>
+        <span className="font-mono-tech text-[var(--text-muted)]">/</span>
+        <span className="font-mono-tech font-bold text-[var(--text-primary)]">
+          {project.name}
+        </span>
+      </nav>
 
-      <main className="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-14">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link
-            href="/#sistemas"
-            className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)]/60 hover:text-[var(--text-primary)]"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Voltar para projetos</span>
-          </Link>
-
-          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-[11px] text-[var(--text-secondary)]">
-            <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
-              GET
-            </span>
-            <span>/projetos/{project.slug}</span>
-            <span className="text-[var(--accent-primary)]">200 OK</span>
-          </div>
+      <header className="mt-6 rounded-[4px] border border-[var(--border-strong)] bg-[var(--surface)] p-6 sm:p-8">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <span className="font-mono-tech rounded-[4px] bg-[var(--accent-soft)] px-2.5 py-1 text-[12px] font-bold text-[var(--accent-hover)]">
+            {project.origin}
+          </span>
+          <span className="font-mono-tech text-[12px] uppercase tracking-[0.05em] text-[var(--text-muted)]">
+            {project.segment}
+          </span>
         </div>
 
-        <section className="mt-8">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full border border-[var(--accent-primary)]/35 bg-[var(--accent-primary-soft)] px-3 py-1 font-mono text-[11px] font-semibold text-[var(--accent-primary)]">
-              {project.origin}
-            </span>
-            <span className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-[11px] text-[var(--text-secondary)]">
-              {project.segment}
-            </span>
-          </div>
+        <h1 className="font-display mt-3 text-balance text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[var(--text-primary)]">
+          {project.name}
+        </h1>
+        <p className="mt-2 text-[17px] font-medium text-[var(--accent)]">{project.subtitle}</p>
+        <p className="mt-4 max-w-[66ch] text-[16px] leading-relaxed text-[var(--text-secondary)]">
+          {project.summary}
+        </p>
 
-          <h1 className="mt-4 font-display text-3xl font-extrabold tracking-[-0.03em] text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
-            {project.name}
-          </h1>
-          <p className="mt-2 font-display text-lg font-semibold text-[var(--accent-primary)] sm:text-xl">
-            {project.subtitle}
-          </p>
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
-            {project.summary}
-          </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a
+            href={primaryHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[4px] bg-[var(--accent)] px-5 text-[14px] font-semibold text-[var(--accent-foreground)] transition-colors hover:bg-[var(--accent-hover)]"
+          >
+            <span>{primaryLabel}</span>
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <Link
+            href="/#contato"
+            className="inline-flex min-h-[48px] items-center justify-center rounded-[4px] border border-[var(--border-strong)] bg-[var(--surface)] px-5 text-[14px] font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+          >
+            Solicitar algo semelhante
+          </Link>
+        </div>
+      </header>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            {project.url && (
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 text-sm font-semibold text-[var(--accent-primary-foreground)] transition-opacity hover:opacity-90"
+      {systemItem?.coverSlot && (
+        <div className="mt-6 overflow-hidden rounded-[4px] border border-[var(--border)] bg-[var(--surface)] p-3 sm:p-4">
+          <MediaSlot
+            slot={systemItem.coverSlot}
+            available={media[systemItem.coverSlot]}
+            alt={systemItem.coverAlt ?? project.name}
+            aspectClass="aspect-video"
+            label={`${systemItem.code} / ${project.name}`}
+            caption="Capa editorial 16:9 pronta para imagem final."
+            className="rounded-[4px]"
+          />
+        </div>
+      )}
+
+      <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-12">
+        <section className="rounded-[4px] border border-[var(--border)] bg-[var(--surface)] p-6 md:col-span-7">
+          <h2 className="font-display text-[22px] font-bold tracking-[-0.02em] text-[var(--text-primary)]">
+            Entregáveis e recursos reais
+          </h2>
+          <ul className="mt-4 flex flex-col gap-3">
+            {project.highlights.map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-2.5 border-t border-[var(--border)] pt-3 text-[15px] leading-relaxed text-[var(--text-secondary)] first:border-t-0 first:pt-0"
               >
-                <span>Abrir sistema</span>
-                <ExternalLink className="interactive-arrow h-4 w-4" aria-hidden="true" />
-              </a>
-            )}
-
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]/60"
-            >
-              <MessageCircle className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
-              <span>Quero um projeto parecido</span>
-            </a>
-
-            {project.repoUrl && (
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 font-mono text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)]/60 hover:text-[var(--text-primary)]"
-              >
-                <Code2 className="h-4 w-4" aria-hidden="true" />
-                <span>GitHub</span>
-                <ArrowUpRight className="interactive-arrow h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            )}
-          </div>
+                <span aria-hidden="true" className="font-mono-tech font-bold text-[var(--accent)]">
+                  +
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
         </section>
 
-        {systemDetails && (
-          <section className="mt-10 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
-            {systemDetails.metrics.map((metric) => (
-              <SpotlightCard key={metric.label} className="p-5">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
-                  {metric.label}
-                </p>
-                <p className="mt-1.5 font-display text-xl font-extrabold text-[var(--text-primary)]">
-                  {metric.value}
-                </p>
-              </SpotlightCard>
-            ))}
-          </section>
-        )}
+        <aside className="flex flex-col gap-5 md:col-span-5">
+          {systemItem && (
+            <div className="rounded-[4px] border border-[var(--border)] bg-[var(--surface)] p-6">
+              <h2 className="font-mono-tech text-[12px] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)]">
+                Ficha técnica
+              </h2>
+              <dl className="mt-3 divide-y divide-[var(--border)] border-t border-[var(--border)]">
+                {systemItem.metrics.map((metric) => (
+                  <div
+                    key={metric.label}
+                    className="flex items-center justify-between gap-3 py-2.5 text-[14px]"
+                  >
+                    <dt className="font-mono-tech text-[var(--text-muted)]">{metric.label}</dt>
+                    <dd className="font-mono-tech font-bold text-[var(--text-primary)]">
+                      {metric.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
 
-        <section className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-12">
-          <SpotlightCard className="p-6 lg:col-span-7">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-primary)]">
-              Entregáveis reais
-            </p>
-            <h2 className="mt-2 font-display text-xl font-bold text-[var(--text-primary)]">
-              O que funciona na prática
+          <div className="rounded-[4px] border border-[var(--border)] bg-[var(--surface)] p-6">
+            <h2 className="font-mono-tech text-[12px] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)]">
+              Stack aplicada
             </h2>
-            <ul className="mt-4 space-y-3">
-              {project.highlights.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--text-secondary)]"
-                >
-                  <Check
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]"
-                    aria-hidden="true"
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </SpotlightCard>
-
-          <SpotlightCard className="p-6 lg:col-span-5">
-            <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--accent-indigo)]">
-              <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Arquitetura e stack</span>
-            </p>
-            <h2 className="mt-2 font-display text-xl font-bold text-[var(--text-primary)]">
-              Tecnologias utilizadas
-            </h2>
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-3 flex flex-wrap gap-2">
               {project.stack.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--text-primary)]"
+                  className="font-mono-tech rounded-[4px] border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-[12px] font-bold text-[var(--text-primary)]"
                 >
                   {tech}
                 </span>
               ))}
             </div>
-            <p className="mt-5 border-t border-[var(--border)] pt-4 text-xs leading-relaxed text-[var(--text-secondary)]">
-              Código próprio, responsivo para celular e desktop, pensado para operar sem amarras de
-              plataformas engessadas.
-            </p>
-          </SpotlightCard>
-        </section>
-
-        <section className="mt-8">
-          <ProjectJsonInspector slug={project.slug} />
-        </section>
-
-        <section className="mt-12 border-t border-[var(--border)] pt-10">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">
-              Outros projetos do catálogo
-            </h2>
-            <Link
-              href="/api-docs"
-              className="font-mono text-xs text-[var(--accent-primary)] hover:underline"
-            >
-              Explorar API Docs →
-            </Link>
           </div>
-
-          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {relatedProjects.map((item) => (
-              <Link
-                key={item.slug}
-                href={`/projetos/${item.slug}`}
-                className="group rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors hover:border-[var(--accent-primary)]/60"
-              >
-                <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
-                  {item.segment}
-                </p>
-                <p className="mt-1.5 font-display text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)]">
-                  {item.name}
-                </p>
-                <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
-                  {item.subtitle}
-                </p>
-              </Link>
-            ))}
-          </div>
-        </section>
-      </main>
+        </aside>
+      </div>
     </div>
   );
 }

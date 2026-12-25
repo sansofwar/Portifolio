@@ -5,6 +5,7 @@ import {
   API_PROJECTS,
   API_PROJECTS_BY_CATEGORY,
   API_PROJECTS_BY_SLUG,
+  API_SIGNATURE_HEADERS,
   isApiProjectCategory,
 } from "@/lib/portfolio-api-data";
 
@@ -58,6 +59,7 @@ export async function GET(request: NextRequest) {
           "Cache-Control": CACHE_HEADER,
           "X-Content-Type-Options": "nosniff",
           "X-Response-Time": `${latencyMs}ms`,
+          ...API_SIGNATURE_HEADERS,
         },
       }
     );
@@ -107,6 +109,7 @@ export async function GET(request: NextRequest) {
           "Cache-Control": CACHE_HEADER,
           "X-Content-Type-Options": "nosniff",
           "X-Response-Time": `${latencyMs}ms`,
+          ...API_SIGNATURE_HEADERS,
         },
       }
     );

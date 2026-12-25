@@ -1,4 +1,7 @@
-﻿export interface ProofItem {
+﻿import type { MediaSlotId } from "@/lib/media-slots";
+
+export interface ProofItem {
+  code: string;
   title: string;
   description: string;
 }
@@ -22,18 +25,34 @@ export interface GsSystemMetric {
   value: string;
 }
 
+export type ProjectFilterGroup = "todos" | "vitrine-autoral" | "sistemas-amostra";
+
 export interface GsSystemItem {
-  id: "odo" | "casamare" | "rumo" | "vertice" | "aura" | "pulso" | "norteclima";
+  id:
+    | "odo"
+    | "vao"
+    | "casamare"
+    | "casabaoshan"
+    | "vertice"
+    | "aura"
+    | "pulso"
+    | "rumo"
+    | "norteclima";
   slug: string;
   code: string;
   badge: string;
   name: string;
   subtitle: string;
   segment: string;
+  filterGroup: Exclude<ProjectFilterGroup, "todos">;
+  featured?: boolean;
+  coverSlot?: MediaSlotId;
+  coverAlt?: string;
   painHook: string;
   metrics: GsSystemMetric[];
   deliverables: string[];
-  url: string;
+  tags: string[];
+  url: string | null;
   whatsappFallbackUrl: string;
 }
 
@@ -58,7 +77,10 @@ function readOptionalUrl(raw?: string): string | null {
 }
 
 function resolveSiteUrl(): string {
-  return readOptionalUrl(process.env.NEXT_PUBLIC_SITE_URL) ?? "https://samuel-vitor-portfolio.vercel.app";
+  return (
+    readOptionalUrl(process.env.NEXT_PUBLIC_SITE_URL) ??
+    "https://samuel-vitor-portfolio.vercel.app"
+  );
 }
 
 const WHATSAPP_NUMBER = "5584992038075";
@@ -76,9 +98,9 @@ export const portfolioConfig = {
   company: "GS Group",
   roleShort: "Fundador & CEO da GS Group",
   seo: {
-    title: "Samuel Vitor | Sistemas Sob Medida e Sites que Vendem",
+    title: "Samuel Vitor | Engenharia Web, Sistemas Sob Medida & GS Group",
     description:
-      "Portfólio oficial de Samuel Vitor, Fundador & CEO da GS Group. Sistemas web sob medida, sites de alta conversão no WhatsApp, projetos autorais e Flip OS.",
+      "Portfólio de Samuel Vitor (GS Group): projetos autorais e sistemas de gestão em Next.js, TypeScript, Prisma e IA prontos para testar e adaptar.",
   },
   contact: {
     whatsappDisplay: "(84) 99203-8075",
@@ -87,47 +109,53 @@ export const portfolioConfig = {
     mailtoUrl: "mailto:samuekvitor@gmail.com",
     githubDisplay: "github.com/sansofwar",
     githubUrl: "https://github.com/sansofwar",
+    linkedinDisplay: "linkedin.com/in/samuelvitor-gsgroup",
+    linkedinUrl: "https://www.linkedin.com/in/samuelvitor-gsgroup/",
   },
   navLinks: [
-    { label: "Projetos", href: "/#sistemas" },
-    { label: "Laboratório", href: "/#laboratorio" },
-    { label: "API Docs", href: "/api-docs" },
-    { label: "Sobre", href: "/sobre" },
-    { label: "Contato", href: "/#contato" },
+    { label: "Especialidade", href: "/#especialidade", desktopOnly: true },
+    { label: "Projetos", href: "/#projetos", desktopOnly: false },
+    { label: "Sobre", href: "/sobre", desktopOnly: false },
+    { label: "Contato", href: "/#contato", desktopOnly: false },
   ],
   heroProofs: [
     {
-      title: "7 produtos prontos para testar",
+      code: "01",
+      title: "9 projetos reais em vitrine",
       description:
-        "Odô com IA, Casa Maré, Rumo CRM, Vértice OS, Aura Agenda, Pulso Estoque e NorteClima.",
+        "Quatro projetos autorais (Odô, VÃO, Casa Maré e Casa Baoshan) e cinco sistemas de gestão da GS Group prontos para adaptar.",
     },
     {
+      code: "02",
       title: "100% sob medida e código próprio",
-      description: "Sem mensalidade presa a ferramentas engessadas.",
+      description:
+        "Estrutura em Next.js, TypeScript e Prisma desenhada para a sua rotina, sem depender de mensalidade presa a plataformas engessadas.",
     },
     {
+      code: "03",
       title: "Foco em velocidade e conversão",
-      description: "Páginas leves no celular e fluxos pensados para gerar contatos no WhatsApp.",
+      description:
+        "Interfaces leves no celular e fluxos objetivos pensados para transformar visitas em conversas reais no WhatsApp.",
     },
   ] satisfies ProofItem[],
   bottlenecks: [
     {
       id: "planilhas",
-      tabLabel: "Planilhas e controle manual",
-      shortTag: "OPERAÇÃO & OS",
+      tabLabel: "Planilhas e OS",
+      shortTag: "OPERAÇÃO & BANCADA",
       beforeTitle: "Operação no improviso",
       beforePoints: [
         "Planilhas quebradas, fichas de papel e retrabalho diário no balcão",
         "Clientes perguntando o tempo todo no WhatsApp se o serviço ficou pronto",
         "Histórico espalhado sem padrão para a equipe acompanhar",
       ],
-      afterTitle: "Com a GS Group",
+      afterTitle: "Fluxo sob medida",
       afterPoints: [
-        "Sistema web sob medida no ar com abertura rápida e status em tempo real",
-        "Consulta pública pelo código da OS e comprovante imprimível",
+        "Sistema web no ar com abertura rápida e status atualizado na tela",
+        "Consulta pública pelo código da OS e comprovante técnico imprimível em A4",
         "Interface limpa desenhada exatamente para a rotina da sua equipe",
       ],
-      solutionName: "Sistemas Web Sob Medida • Base Vértice OS",
+      solutionName: "Sistemas Web Sob Medida · Base Vértice OS",
       solutionSummary:
         "Adaptamos o fluxo do Vértice OS ou desenhamos um painel sob medida para eliminar planilhas em poucas semanas.",
       whatsappUrl: buildWhatsAppUrl(
@@ -137,23 +165,23 @@ export const portfolioConfig = {
     },
     {
       id: "site",
-      tabLabel: "Site antigo ou sem clientes",
+      tabLabel: "Site invisível",
       shortTag: "PRESENÇA & CONVERSÃO",
-      beforeTitle: "Site invisível ou genérico",
+      beforeTitle: "Site genérico ou lento",
       beforePoints: [
-        "Página lenta no celular que faz o cliente fechar antes de ler",
+        "Página pesada no celular que faz o cliente fechar antes de ler",
         "Visual amador que não transmite a qualidade real do seu serviço",
         "Visitante entra, não entende o diferencial e sai sem chamar no WhatsApp",
       ],
-      afterTitle: "Com a GS Group",
+      afterTitle: "Presença de alta conversão",
       afterPoints: [
-        "Site rápido, responsivo e com narrativa clara orientada à conversão",
-        "Botões estratégicos de WhatsApp com mensagem pronta em cada seção",
+        "Site rápido, responsivo e com narrativa clara orientada à decisão",
+        "Simulador ou botões estratégicos de WhatsApp com resumo preenchido",
         "Estrutura leve e otimizada para aparecer bem no Google e gerar confiança",
       ],
-      solutionName: "Sites Institucionais & Landing Pages de Alta Conversão",
+      solutionName: "Sites Institucionais & Landing Pages · Base NorteClima",
       solutionSummary:
-        "Construímos sua presença digital do zero com foco em clareza, velocidade no celular e contatos reais no WhatsApp.",
+        "Construímos sua presença digital do zero com foco em clareza, velocidade no celular e contatos qualificados no WhatsApp.",
       whatsappUrl: buildWhatsAppUrl(
         "Olá, Samuel! Quero um site moderno e rápido da GS Group focado em gerar mais contatos no WhatsApp."
       ),
@@ -161,7 +189,7 @@ export const portfolioConfig = {
     },
     {
       id: "agenda",
-      tabLabel: "Agenda confusa e faltas",
+      tabLabel: "Agenda bagunçada",
       shortTag: "ATENDIMENTO & AGENDA",
       beforeTitle: "Vai-e-volta infinito no WhatsApp",
       beforePoints: [
@@ -169,47 +197,49 @@ export const portfolioConfig = {
         "Choque de agendamentos entre profissionais ou cadernos rasurados",
         "Clientes esquecendo o horário marcado e deixando janelas vazias",
       ],
-      afterTitle: "Com a GS Group",
+      afterTitle: "Agenda sob controle",
       afterPoints: [
         "Agendamento online em 4 passos por serviço, profissional e horário livre",
-        "Código de confirmação (AG-YYYY-NNNN) + lembrete pronto para WhatsApp",
-        "Painel diário da recepção em tempo real com zero choque de agenda",
+        "Código de confirmação (AG-YYYY-NNNN) e lembrete pronto para WhatsApp",
+        "Painel diário da recepção com visão clara e zero choque de horários",
       ],
-      solutionName: "Agendamento Inteligente • Base Aura Agenda",
+      solutionName: "Agendamento Inteligente · Base Aura Agenda",
       solutionSummary:
         "Entregamos o Aura Agenda personalizado com sua marca, seus serviços e sua equipe para organizar o dia a dia.",
       whatsappUrl: buildWhatsAppUrl(
         "Olá, Samuel! Quero organizar minha agenda e reduzir faltas com o sistema Aura Agenda da GS Group."
       ),
-      ctaLabel: "Organizar minha agenda com a GS Group",
+      ctaLabel: "Organizar minha agenda no WhatsApp",
     },
     {
       id: "estoque",
-      tabLabel: "Estoque furado e pedidos perdidos",
+      tabLabel: "Estoque no escuro",
       shortTag: "ESTOQUE & PEDIDOS",
-      beforeTitle: "Saldo no escuro e venda perdida",
+      beforeTitle: "Saldo furado e venda perdida",
       beforePoints: [
         "Vender item que já acabou no depósito por falta de baixa automática",
         "Descobrir que o produto mais vendido zerou só na hora do pedido",
         "Pedidos misturados entre balcão, WhatsApp e entrega sem rastreio",
       ],
-      afterTitle: "Com a GS Group",
+      afterTitle: "Controle auditável",
       afterPoints: [
         "Saldo real atualizado com baixa automática a cada pedido lançado",
         "Alertas visuais de estoque mínimo com pedido de reposição no WhatsApp",
         "Histórico auditável de movimentações e exportação rápida em CSV",
       ],
-      solutionName: "Controle Operacional • Base Pulso Estoque",
+      solutionName: "Controle Operacional · Base Pulso Estoque",
       solutionSummary:
-        "Implantamos o Pulso Estoque adaptado ao seu catálogo e canais de venda para você enxergar cada unidade em tempo real.",
+        "Implantamos o Pulso Estoque adaptado ao seu catálogo e canais de venda para enxergar cada unidade com clareza.",
       whatsappUrl: buildWhatsAppUrl(
-        "Olá, Samuel! Quero controlar meu estoque e pedidos em tempo real com o Pulso Estoque da GS Group."
+        "Olá, Samuel! Quero controlar meu estoque e pedidos com o Pulso Estoque da GS Group."
       ),
       ctaLabel: "Controlar meu estoque no WhatsApp",
     },
   ] satisfies BottleneckItem[],
   gsGroup: {
-    siteUrl: readOptionalUrl(process.env.NEXT_PUBLIC_GS_SITE_URL) ?? "https://gs-group-web.vercel.app",
+    siteUrl:
+      readOptionalUrl(process.env.NEXT_PUBLIC_GS_SITE_URL) ??
+      "https://gs-group-web.vercel.app",
     siteFallbackUrl: buildWhatsAppUrl(
       "Olá, Samuel! Quero conhecer melhor os serviços e demos da GS Group."
     ),
@@ -218,98 +248,149 @@ export const portfolioConfig = {
         id: "odo",
         slug: "odo",
         code: "01",
-        badge: "Carro-chefe • PWA iOS + Android",
+        badge: "Flagship autoral",
         name: "Odô",
-        subtitle: "Copiloto Automotivo com IA Multimodal",
-        segment: "Automotivo & IA Gemini",
+        subtitle: "PWA Automotivo, Hodômetro Inteligente & Copiloto IA",
+        segment: "Mobilidade & IA Multimodal",
+        filterGroup: "vitrine-autoral",
+        featured: true,
+        coverSlot: "case-odo-capa.png",
+        coverAlt: "Capa editorial do aplicativo Odô, copiloto automotivo com IA",
         painHook:
-          "Controle de revisões em semáforo, abastecimento real em km/L e copiloto Gemini que lê notas fiscais, luzes do painel e hodômetro por foto.",
+          "Aplicativo PWA mobile-first com interface v4 em temas Claro e Escuro. Traz o novo Hodômetro Inteligente com leitura por Bluetooth + GPS sob demanda, OBD-II e foto do painel, além de semáforo de revisões preventivas, Tabela FIPE e Copiloto IA com Google Gemini.",
         metrics: [
-          { label: "Catálogo + FIPE", value: "53+ / 109" },
-          { label: "Visão IA", value: "Gemini" },
-          { label: "Revenda", value: "PDF" },
+          { label: "Hodômetro", value: "BT + GPS / OBD-II / Foto" },
+          { label: "Visão IA", value: "Google Gemini" },
+          { label: "Revenda", value: "Passaporte PDF" },
         ],
         deliverables: [
-          "IA Gemini multimodal: leitura de hodômetro por foto, OCR de notas fiscais e luzes do painel",
-          "53+ carros populares com ficha pronta + 109 marcas reais da Tabela FIPE",
-          "Termômetro de Preço Justo em orçamentos de oficina + Passaporte de Revenda em PDF",
+          "Hodômetro Inteligente com confirmação de trajetos em 1 toque, suporte a Bluetooth + GPS, leitor OBD-II e foto do painel",
+          "Semáforo de revisões (Em dia, Próximo e Atrasado) com exportação .ics para calendário",
+          "Copiloto Gemini com OCR de notas fiscais, Termômetro de Preço Justo, Tabela FIPE e Passaporte de Revenda em PDF",
         ],
+        tags: ["Next.js 15", "TypeScript", "Tailwind v4", "Prisma", "Google Gemini", "PWA"],
         url: readOptionalUrl(process.env.NEXT_PUBLIC_ODO_DEMO_URL) ?? "http://localhost:3006",
         whatsappFallbackUrl: buildWhatsAppUrl(
-          "Olá, Samuel! Vi o app Odô com IA no seu portfólio e quero conversar sobre um projeto nesse nível."
+          "Olá, Samuel! Vi o app Odô com Hodômetro Inteligente e IA no seu portfólio e quero conversar sobre um projeto nesse nível."
+        ),
+      },
+      {
+        id: "vao",
+        slug: "vao-arquitetura",
+        code: "02",
+        badge: "Vitrine autoral",
+        name: "VÃO | Arquitetura",
+        subtitle: "Estúdio de Arquitetura & Estudo Solar Interativo",
+        segment: "Arquitetura & Direção Editorial",
+        filterGroup: "vitrine-autoral",
+        featured: true,
+        coverSlot: "case-vao-capa.png",
+        coverAlt: "Fachada minimalista em pedra calcária clara da Casa Calcário, projeto VÃO Arquitetura",
+        painHook:
+          "Site autoral de estúdio brasileiro de arquitetura minimalista desenvolvido com o GS Design Kit v4, combinando composição editorial suíça, vitrine horizontal e leitura técnica interativa.",
+        metrics: [
+          { label: "Vitrine", value: "4 obras" },
+          { label: "Estudo Solar", value: "3x3 camadas" },
+          { label: "Briefing", value: "Protocolo VAO" },
+        ],
+        deliverables: [
+          "Vitrine horizontal de 4 obras selecionadas (Casa Calcário, Pavilhão Luz, Galeria Norte e Casa Brise)",
+          "Estudo interativo da Casa Calcário em 3 camadas (Fotografia, Planta & Corte, Matéria) x 3 horários solares (08h, 13h, 17h)",
+          "Drawer de briefing de projeto com geração de protocolo VAO e fluxo responsivo completo",
+        ],
+        tags: ["Next.js", "GS Design Kit v4", "Editorial", "Interatividade"],
+        url: readOptionalUrl(process.env.NEXT_PUBLIC_VAO_DEMO_URL) ?? null,
+        whatsappFallbackUrl: buildWhatsAppUrl(
+          "Olá, Samuel! Vi o case VÃO | Arquitetura no seu portfólio e quero conversar sobre um site editorial nesse padrão."
         ),
       },
       {
         id: "casamare",
         slug: "casa-mare",
-        code: "02",
-        badge: "Hotelaria & Reservas",
+        code: "03",
+        badge: "Vitrine autoral",
         name: "Casa Maré",
-        subtitle: "Hotel Boutique, Motor de Reservas & Recepção",
-        segment: "Hotéis Boutique & Pousadas",
+        subtitle: "Hotel Boutique Autoral & Motor de Reservas",
+        segment: "Hotelaria & Pousadas",
+        filterGroup: "vitrine-autoral",
+        featured: true,
+        coverSlot: "case-casa-mare-capa.png",
+        coverAlt: "Capa editorial da Casa Maré, hotel boutique autoral com motor de reservas",
         painHook:
-          "Reservas diretas sem comissão de intermediários, calendário sem choque de datas e linha do tempo de ocupação para a recepção.",
+          "Experiência editorial de hotelaria boutique integrada a um motor real de reservas. Substitui planilhas de quartos por disponibilidade validada na hora, sem risco de reserva dupla.",
         metrics: [
-          { label: "Visões", value: "Hóspede/Gestor" },
-          { label: "Reserva", value: "RES-YYYY" },
-          { label: "Recepção", value: "Timeline 7d" },
+          { label: "Visões", value: "Hóspede / Recepção" },
+          { label: "Reserva", value: "RES-YYYY-NNNN" },
+          { label: "Mapa", value: "7 dias" },
         ],
         deliverables: [
-          "Vitrine editorial com calendário interativo que bloqueia datas ocupadas automaticamente",
-          "Código de reserva RES-YYYY-NNNN com consulta pública e voucher imprimível",
-          "Tela /entrar com alternância entre Visão Hóspede e Painel da Recepção",
+          "Busca por datas e hóspedes com bloqueio automático de períodos ocupados",
+          "Checkout com código RES-YYYY-NNNN, voucher imprimível e envio no WhatsApp",
+          "Acesso separado entre Visão Hóspede e Painel da Recepção com mapa de 7 dias",
         ],
-        url: readOptionalUrl(process.env.NEXT_PUBLIC_CASA_MARE_URL) ?? "https://casa-mare-gs.vercel.app",
+        tags: ["Next.js", "TypeScript", "Reservas", "UX/UI"],
+        url:
+          readOptionalUrl(process.env.NEXT_PUBLIC_CASA_MARE_URL) ??
+          "https://casa-mare-gs.vercel.app",
         whatsappFallbackUrl: buildWhatsAppUrl(
-          "Olá, Samuel! Vi o sistema Casa Maré no seu portfólio e quero conversar sobre um sistema de reservas sob medida."
+          "Olá, Samuel! Vi o projeto Casa Maré no seu portfólio e quero conversar sobre um site e motor de reservas sob medida."
         ),
       },
       {
-        id: "rumo",
-        slug: "rumo-crm",
-        code: "03",
-        badge: "CRM & Orçamentos",
-        name: "Rumo CRM",
-        subtitle: "Mini-CRM Comercial & Propostas no WhatsApp",
-        segment: "Equipes Comerciais & Serviços",
+        id: "casabaoshan",
+        slug: "casa-baoshan",
+        code: "04",
+        badge: "Vitrine autoral",
+        name: "Casa Baoshan",
+        subtitle: "Gastronomia Chinesa Contemporânea & Experiência Editorial",
+        segment: "Gastronomia & Direção de Arte",
+        filterGroup: "vitrine-autoral",
+        featured: true,
+        coverSlot: "case-casa-baoshan-capa.png",
+        coverAlt: "Capa editorial da Casa Baoshan, gastronomia chinesa contemporânea e experiência editorial",
         painHook:
-          "Tire os leads do caderno e das conversas soltas: organize o funil em Kanban e envie orçamentos prontos pelo WhatsApp em segundos.",
+          "Projeto autoral gastronômico com direção de arte em Laca e Nanquim (e modo Papel de Arroz), cardápio vivo com troca fotográfica sincronizada, ritual interativo do chá Oolong e reserva em drawer lateral.",
         metrics: [
-          { label: "Funil", value: "Kanban 4 etapas" },
-          { label: "Proposta", value: "WhatsApp" },
-          { label: "Painel", value: "KPIs reais" },
+          { label: "Temas", value: "Nanquim / Papel" },
+          { label: "Cardápio", value: "Sticky Split" },
+          { label: "Reserva", value: "Drawer BSN" },
         ],
         deliverables: [
-          "Funil Kanban interativo (Novo Lead, Em Contato, Orçamento Enviado e Fechado)",
-          "Gerador rápido de orçamento com itens, desconto e envio formatado via wa.me",
-          "Indicadores no topo com total no funil, taxa de conversão e ticket médio",
+          "Cardápio vivo interativo com troca de fotografia sincronizada por prato e categoria",
+          "Módulo do Ritual do Chá Oolong com temperatura, tempo de infusão e harmonização",
+          "Drawer lateral de reserva de mesa e encomenda com geração de protocolo BSN",
         ],
-        url: readOptionalUrl(process.env.NEXT_PUBLIC_RUMO_CRM_URL) ?? "http://localhost:3009",
+        tags: ["Next.js", "GS Design Kit", "Direção de Arte", "Gastronomia"],
+        url: readOptionalUrl(process.env.NEXT_PUBLIC_CASA_BAOSHAN_URL) ?? null,
         whatsappFallbackUrl: buildWhatsAppUrl(
-          "Olá, Samuel! Vi o Rumo CRM no seu portfólio e quero um funil comercial assim para minha equipe."
+          "Olá, Samuel! Vi o projeto autoral Casa Baoshan no seu portfólio e quero conversar sobre uma experiência web nesse nível."
         ),
       },
       {
         id: "vertice",
         slug: "vertice-os",
-        code: "04",
-        badge: "Demo interativa",
+        code: "05",
+        badge: "Sistema de amostra",
         name: "Vértice OS",
-        subtitle: "Gestão de Ordens de Serviço & Bancada",
+        subtitle: "Gestão de Ordens de Serviço & Consulta Pública",
         segment: "Assistências Técnicas & Oficinas",
+        filterGroup: "sistemas-amostra",
         painHook:
-          'Chega de ficha de papel perdida e dezenas de mensagens perguntando "já ficou pronto?".',
+          "Substitui fichas de papel e reduz mensagens repetidas de clientes perguntando pelo reparo. A equipe gerencia a bancada em um painel claro enquanto o cliente acompanha o status pelo código da OS.",
         metrics: [
-          { label: "Etapas", value: "3 estágios" },
-          { label: "Cliente", value: "Consulta OS" },
+          { label: "Bancada", value: "Painel OS" },
+          { label: "Cliente", value: "Consulta pública" },
           { label: "Saída", value: "Recibo A4" },
         ],
         deliverables: [
-          "Abertura rápida de OS com histórico completo e orçamento técnico",
-          "Linha visual de progresso em 3 etapas + comprovante imprimível A4",
-          "Consulta pública pelo código da OS com botão direto para WhatsApp",
+          "Painel operacional com indicadores da bancada, busca rápida e filtros por status",
+          "Consulta pública pelo código da OS sem exigir login do cliente",
+          "Diagnóstico, detalhamento de orçamento e comprovante técnico pronto para impressão em A4",
         ],
-        url: readOptionalUrl(process.env.NEXT_PUBLIC_VERTICE_OS_URL) ?? "https://vertice-os-gs.vercel.app",
+        tags: ["Next.js", "TypeScript", "Prisma", "Dashboard"],
+        url:
+          readOptionalUrl(process.env.NEXT_PUBLIC_VERTICE_OS_URL) ??
+          "https://vertice-os-gs.vercel.app",
         whatsappFallbackUrl: buildWhatsAppUrl(
           "Olá, Samuel! Vi o Vértice OS no seu portfólio e quero um sistema assim para meu negócio."
         ),
@@ -317,24 +398,28 @@ export const portfolioConfig = {
       {
         id: "aura",
         slug: "aura-agenda",
-        code: "05",
-        badge: "Demo interativa",
+        code: "06",
+        badge: "Sistema de amostra",
         name: "Aura Agenda",
         subtitle: "Agendamento Online & Painel da Recepção",
-        segment: "Clínicas, Estéticas & Salões",
+        segment: "Clínicas, Studios & Salões",
+        filterGroup: "sistemas-amostra",
         painHook:
-          "Acabe com o vai-e-volta infinito no WhatsApp para marcar horário e reduza faltas de última hora.",
+          "Elimina marcações manuais e choques de horário na agenda. O cliente reserva pelo celular em 4 passos simples e a recepção controla confirmações e lembretes no WhatsApp em uma única tela.",
         metrics: [
           { label: "Fluxo", value: "4 passos" },
           { label: "Agenda", value: "Zero choque" },
           { label: "Lembrete", value: "WhatsApp" },
         ],
         deliverables: [
-          "Agendamento online em 4 passos com resumo fixo no mobile",
-          "Código de confirmação (AG-YYYY-NNNN) + lembrete pronto para WhatsApp",
-          "Painel diário da recepção com status em tempo real por profissional",
+          "Fluxo público mobile-first em 4 passos com código de confirmação e bloqueio de horários ocupados",
+          "Painel da recepção com visão diária por profissional e controle rápido de status",
+          "Mensagens prontas de confirmação e lembrete no WhatsApp para reduzir faltas",
         ],
-        url: readOptionalUrl(process.env.NEXT_PUBLIC_AURA_AGENDA_URL) ?? "https://aura-agenda-gs.vercel.app",
+        tags: ["Next.js", "TypeScript", "Prisma", "Agendamento"],
+        url:
+          readOptionalUrl(process.env.NEXT_PUBLIC_AURA_AGENDA_URL) ??
+          "https://aura-agenda-gs.vercel.app",
         whatsappFallbackUrl: buildWhatsAppUrl(
           "Olá, Samuel! Vi o Aura Agenda no seu portfólio e quero um sistema assim para meu negócio."
         ),
@@ -342,49 +427,84 @@ export const portfolioConfig = {
       {
         id: "pulso",
         slug: "pulso-estoque",
-        code: "06",
-        badge: "Demo interativa",
+        code: "07",
+        badge: "Sistema de amostra",
         name: "Pulso Estoque",
         subtitle: "Controle de Estoque, Pedidos & Reposição",
-        segment: "Comércios, Distribuidoras & Lojas",
+        segment: "Comércios, Lojas & Distribuidoras",
+        filterGroup: "sistemas-amostra",
         painHook:
-          "Troque planilhas propensas a erro por saldo real na ponta dos dedos e alerta antes de faltar mercadoria.",
+          "Tira o controle de mercadorias das planilhas manuais. Integra entradas, saídas e pedidos por canal com baixa automática, alertas de estoque mínimo e histórico auditável.",
         metrics: [
           { label: "Pedidos", value: "Baixa auto" },
-          { label: "Alertas", value: "Mínimo" },
-          { label: "Relatório", value: "CSV" },
+          { label: "Alertas", value: "Estoque mínimo" },
+          { label: "Relatório", value: "Exportação CSV" },
         ],
         deliverables: [
-          "Controle de entradas, saídas e baixa automática ao lançar pedidos",
-          "Alertas âmbar de estoque mínimo com pedido de reposição em 1 clique",
-          "Histórico auditável de movimentações e exportação rápida em CSV",
+          "Pedidos por canal (balcão, WhatsApp, delivery e atacado) com baixa automática e estorno ao cancelar",
+          "Alertas de estoque mínimo com pedido rápido de reposição direto no WhatsApp",
+          "Histórico auditável de movimentações e exportação em CSV",
         ],
-        url: readOptionalUrl(process.env.NEXT_PUBLIC_PULSO_ESTOQUE_URL) ?? "https://pulso-estoque-gs.vercel.app",
+        tags: ["Next.js", "TypeScript", "Prisma", "Gestão"],
+        url:
+          readOptionalUrl(process.env.NEXT_PUBLIC_PULSO_ESTOQUE_URL) ??
+          "https://pulso-estoque-gs.vercel.app",
         whatsappFallbackUrl: buildWhatsAppUrl(
           "Olá, Samuel! Vi o Pulso Estoque no seu portfólio e quero um sistema assim para meu negócio."
         ),
       },
       {
-        id: "norteclima",
-        slug: "norteclima",
-        code: "07",
-        badge: "Landing & Simulador",
-        name: "NorteClima",
-        subtitle: "Landing Page Comercial & Simulador ORC",
-        segment: "Climatização, Elétrica & Serviços Locais",
+        id: "rumo",
+        slug: "rumo-crm",
+        code: "08",
+        badge: "Sistema de amostra",
+        name: "Rumo CRM",
+        subtitle: "Funil Comercial Kanban & Orçamentos",
+        segment: "Vendas & Prestadores de Serviço",
+        filterGroup: "sistemas-amostra",
         painHook:
-          "Transforme visitantes do Google e Instagram em pedidos qualificados no WhatsApp com faixa estimada na hora.",
+          "Evita perder contatos no meio das conversas do WhatsApp: centraliza cada negociação no funil Kanban, mantém o histórico de interações e monta propostas prontas em segundos.",
         metrics: [
-          { label: "Estimativa", value: "Na hora" },
-          { label: "Registro", value: "ORC-YYYY" },
-          { label: "Layout", value: "Bento Grid" },
+          { label: "Funil", value: "Kanban 4 etapas" },
+          { label: "Proposta", value: "WhatsApp" },
+          { label: "Painel", value: "KPIs reais" },
         ],
         deliverables: [
-          "Bento Grid de serviços que já pré-seleciona o simulador ao clicar",
-          "Simulador de orçamento instantâneo com protocolo copiável ORC-YYYY-NNNN",
-          "Envio organizado no WhatsApp com serviço, porte, urgência e bairro",
+          "Quadro Kanban em 4 etapas (Novo Lead, Em Contato, Orçamento Enviado e Fechado) com busca e filtros",
+          "Indicadores de valor em aberto, taxa de conversão, ticket médio e fechados no mês",
+          "Gerador de orçamento com itens, desconto, prazo e link pronto para envio no WhatsApp",
         ],
-        url: readOptionalUrl(process.env.NEXT_PUBLIC_LANDING_DEMO_URL) ?? "https://norteclima-gs.vercel.app",
+        tags: ["Next.js", "TypeScript", "Kanban", "CRM"],
+        url: readOptionalUrl(process.env.NEXT_PUBLIC_RUMO_CRM_URL) ?? "http://localhost:3009",
+        whatsappFallbackUrl: buildWhatsAppUrl(
+          "Olá, Samuel! Vi o Rumo CRM no seu portfólio e quero um funil comercial assim para minha equipe."
+        ),
+      },
+      {
+        id: "norteclima",
+        slug: "norteclima",
+        code: "09",
+        badge: "Sistema de amostra",
+        name: "NorteClima",
+        subtitle: "Landing Page Comercial & Simulador de Orçamento",
+        segment: "Serviços Locais & Captação",
+        filterGroup: "sistemas-amostra",
+        painHook:
+          "Página comercial construída para converter visitas em pedidos qualificados. Em vez de um formulário genérico, oferece um simulador transparente que entrega o pedido pronto para o atendimento.",
+        metrics: [
+          { label: "Estimativa", value: "Cálculo na hora" },
+          { label: "Protocolo", value: "ORC-YYYY" },
+          { label: "Captação", value: "WhatsApp" },
+        ],
+        deliverables: [
+          "Simulador instantâneo de orçamento com cálculo transparente por serviço",
+          "Comparativo direto entre atendimento avulso e plano preventivo recorrente",
+          "Geração de protocolo ORC e envio automático do resumo preenchido para o WhatsApp",
+        ],
+        tags: ["Next.js", "Tailwind CSS", "Conversão", "SEO Local"],
+        url:
+          readOptionalUrl(process.env.NEXT_PUBLIC_LANDING_DEMO_URL) ??
+          "https://norteclima-gs.vercel.app",
         whatsappFallbackUrl: buildWhatsAppUrl(
           "Olá, Samuel! Vi a landing page NorteClima no seu portfólio e quero uma página de conversão assim."
         ),
@@ -393,11 +513,11 @@ export const portfolioConfig = {
   },
   lab: {
     flipOs: {
-      badge: "Game • Criação & Parceria",
+      slug: "flip-os",
+      badge: "Game · Criação & Parceria",
       title: "Flip OS",
       description:
         "Jogo autoral criado por Samuel Vitor em parceria com Gabriel (Hama Sakis), responsável pelo polimento do jogo. Um laboratório de jogabilidade, identidade própria e atenção obsessiva aos detalhes de experiência.",
-      backstageTitle: "Bastidores do Flip OS",
       backstagePoints: [
         "Criação original e direção de conceito por Samuel Vitor",
         "Polimento de experiência, acabamento e feel por Gabriel (Hama Sakis)",
@@ -406,47 +526,39 @@ export const portfolioConfig = {
       tags: ["Game", "Criação Autoral", "Polimento: Gabriel (Hama Sakis)"],
     },
     phpApp: {
-      badge: "Projeto Autoral • PHP • Open Source",
+      slug: "gerenciador-vida-php",
+      badge: "Projeto Autoral · PHP · Open Source",
       title: "App de Gerenciamento de Vida & Anotações",
       description:
         "Aplicação prática construída em PHP para centralizar rotina, tarefas e anotações pessoais em uma interface direta e sem distrações.",
       tags: ["PHP", "Produtividade", "Código Aberto"],
       repoUrl: "https://github.com/sansofwar/GS-Group",
     },
-    buildingNow: [
-      {
-        label: "GS Group",
-        status: "Ativo",
-        detail:
-          "Evoluindo sistemas sob medida (Casa Maré, Rumo CRM, Vértice OS, Aura Agenda e Pulso Estoque) e sites de conversão.",
-        accent: "emerald" as const,
-      },
-      {
-        label: "Flip OS",
-        status: "Em polimento",
-        detail: "Refinando jogabilidade e detalhes em parceria com Gabriel (Hama Sakis).",
-        accent: "indigo" as const,
-      },
-    ],
   },
   processSteps: [
     {
       step: "01",
-      title: "Conversa rápida",
+      title: "Escuta da rotina real",
       description:
-        "Em 10 minutos no WhatsApp entendemos sua rotina, o gargalo principal e o que traz retorno mais rápido.",
+        "Mapeamos onde a operação perde tempo, quais dados se espalham no WhatsApp e qual fluxo resolve o gargalo sem complicar o uso diário.",
     },
     {
       step: "02",
-      title: "Protótipo & Estrutura",
+      title: "Direção e escopo",
       description:
-        "Fechamos escopo claro, prazo realista e você acompanha a versão navegável no celular antes de publicar.",
+        "Fechamos arquitetura visual, telas prioritárias e prazo realista antes de escrever código em produção.",
     },
     {
       step: "03",
-      title: "No ar pronto para usar",
+      title: "Engenharia limpa e escalável",
       description:
-        "Publicamos seu site ou sistema funcionando, orientamos sua equipe e seguimos próximos no pós-entrega.",
+        "Construção em Next.js, TypeScript, Tailwind CSS e Prisma, priorizando leitura clara no celular, código sustentável e controle total do produto.",
+    },
+    {
+      step: "04",
+      title: "Validação no navegador",
+      description:
+        "Em vez de apresentar apenas promessas em PDF, entregamos telas e fluxos testáveis para você validar antes da publicação.",
     },
   ] satisfies ProcessStep[],
 } as const;
