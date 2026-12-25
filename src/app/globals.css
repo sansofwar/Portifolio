@@ -10,8 +10,9 @@
   --text-primary: #0F1117;
   --text-secondary: #475569;
   --text-muted: #64748B;
-  --accent-primary: #059669;
-  --accent-primary-soft: rgba(5, 150, 105, 0.1);
+  --accent-primary: #047857;
+  --accent-primary-foreground: #FFFFFF;
+  --accent-primary-soft: rgba(4, 120, 87, 0.1);
   --accent-indigo: #4F46E5;
   --accent-indigo-soft: rgba(79, 70, 229, 0.1);
   --accent-amber: #D97706;
@@ -28,6 +29,7 @@
   --text-secondary: #94A3B8;
   --text-muted: #64748B;
   --accent-primary: #10B981;
+  --accent-primary-foreground: #06130E;
   --accent-primary-soft: rgba(16, 185, 129, 0.12);
   --accent-indigo: #6366F1;
   --accent-indigo-soft: rgba(99, 102, 241, 0.14);

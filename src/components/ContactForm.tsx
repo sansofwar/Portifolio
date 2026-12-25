@@ -162,7 +162,7 @@ export function ContactForm() {
             href={result.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 text-sm font-semibold text-[#06130D] transition-opacity hover:opacity-90"
+            className="group inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 text-sm font-semibold text-[var(--accent-primary-foreground)] transition-opacity hover:opacity-90"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             <span>Continuar no WhatsApp</span>
@@ -269,7 +269,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 text-sm font-semibold text-[#06130D] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
+        className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 text-sm font-semibold text-[var(--accent-primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
       >
         <Send className="h-4 w-4" aria-hidden="true" />
         <span>{submitting ? "Enviando..." : "Enviar e gerar protocolo"}</span>

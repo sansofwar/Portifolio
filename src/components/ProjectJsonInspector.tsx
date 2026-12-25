@@ -124,7 +124,7 @@ export function ProjectJsonInspector({ slug }: ProjectJsonInspectorProps) {
             type="button"
             disabled={loading}
             onClick={() => void handleFetch()}
-            className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-4 font-mono text-xs font-semibold text-[#06130D] transition-opacity hover:opacity-90 disabled:opacity-60"
+            className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-4 font-mono text-xs font-semibold text-[var(--accent-primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-60"
           >
             <Play className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{loading ? "Consultando..." : "Ver JSON real"}</span>

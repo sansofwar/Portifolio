@@ -73,7 +73,6 @@ export const viewport: Viewport = {
   ],
 };
 
-// dark por padrão; light só entra quando salvo no localStorage
 const themeInitScript = `
 (function () {
   try {

@@ -60,7 +60,7 @@ export default function NotFound() {
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <Link
             href="/"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 text-sm font-semibold text-[#06130D] transition-opacity hover:opacity-90"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 text-sm font-semibold text-[var(--accent-primary-foreground)] transition-opacity hover:opacity-90"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Voltar para GET /</span>

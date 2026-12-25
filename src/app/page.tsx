@@ -70,24 +70,24 @@ export default function HomePage() {
 
           <h1 className="mt-6 max-w-5xl font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] text-[var(--text-primary)] sm:text-4xl lg:text-[46px] xl:text-[50px]">
             Chega de planilha travada e site invisível. Eu transformo sua operação em{" "}
-            <span className="bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-indigo)] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-indigo)] bg-clip-text text-transparent sm:whitespace-nowrap">
               sistema sob medida
             </span>{" "}
             e sua presença em{" "}
             <span className="text-[var(--accent-primary)]">vendas</span>.
           </h1>
 
-          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base lg:text-[17px]">
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base lg:text-[17px]">
             À frente da{" "}
             <strong className="font-semibold text-[var(--text-primary)]">GS Group</strong>,
-            desenho sites rápidos feitos para converter e sistemas web moldados exatamente para a
-            rotina real da sua equipe, sem mensalidade presa a ferramentas engessadas.
+            desenho sites rápidos feitos para converter e sistemas web moldados para a rotina real
+            da sua equipe.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <a
               href="#especialidade"
-              className="group inline-flex items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 py-2.5 text-sm font-semibold text-[#06130D] transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
+              className="group inline-flex items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-primary-foreground)] transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
             >
               <span>Ver como resolvemos na prática</span>
               <ArrowDown
@@ -369,7 +369,7 @@ export default function HomePage() {
                       href={portfolioConfig.contact.whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-lg bg-[var(--accent-primary)] px-5 py-3 text-sm font-semibold text-[#06130D] transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
+                      className="group inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-lg bg-[var(--accent-primary)] px-5 py-3 text-sm font-semibold text-[var(--accent-primary-foreground)] transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
                     >
                       <MessageCircle className="h-4 w-4" aria-hidden="true" />
                       <span>WhatsApp ({portfolioConfig.contact.whatsappDisplay})</span>

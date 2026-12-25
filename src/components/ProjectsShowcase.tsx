@@ -560,8 +560,45 @@ export function ProjectsShowcase() {
       onKeyDown={handleKeyDown}
       className="mt-8 outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]/50 focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg)]"
     >
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1">
+      <div className="space-y-3">
+        <div className="flex items-center justify-between gap-3">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+            Selecione um projeto
+          </span>
+
+          <div className="flex shrink-0 items-center gap-3">
+            <span
+              aria-live="polite"
+              className="font-mono text-xs font-semibold tabular-nums text-[var(--text-muted)]"
+            >
+              <span className="text-[var(--text-primary)]">
+                {String(activeIndex + 1).padStart(2, "0")}
+              </span>{" "}
+              / {totalFormatted}
+            </span>
+
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                aria-label="Projeto anterior"
+                onClick={() => scrollToIndex(activeIndex - 1)}
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)]/60 hover:text-[var(--text-primary)]"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                aria-label="Próximo projeto"
+                onClick={() => scrollToIndex(activeIndex + 1)}
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)]/60 hover:text-[var(--text-primary)]"
+              >
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible lg:pb-0">
           {systems.map((system, index) => {
             const isActive = index === activeIndex;
             const theme = SYSTEM_THEMES[system.id];
@@ -588,37 +625,6 @@ export function ProjectsShowcase() {
               </button>
             );
           })}
-        </div>
-
-        <div className="flex shrink-0 items-center justify-between gap-3 sm:justify-end">
-          <span
-            aria-live="polite"
-            className="font-mono text-xs font-semibold tabular-nums text-[var(--text-muted)]"
-          >
-            <span className="text-[var(--text-primary)]">
-              {String(activeIndex + 1).padStart(2, "0")}
-            </span>{" "}
-            / {totalFormatted}
-          </span>
-
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              aria-label="Projeto anterior"
-              onClick={() => scrollToIndex(activeIndex - 1)}
-              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)]/60 hover:text-[var(--text-primary)]"
-            >
-              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              aria-label="Próximo projeto"
-              onClick={() => scrollToIndex(activeIndex + 1)}
-              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)]/60 hover:text-[var(--text-primary)]"
-            >
-              <ChevronRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
         </div>
       </div>
 
@@ -721,7 +727,7 @@ export function ProjectsShowcase() {
                         href={system.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 text-sm font-semibold text-[#06130D] transition-opacity hover:opacity-90"
+                        className="group inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 text-sm font-semibold text-[var(--accent-primary-foreground)] transition-opacity hover:opacity-90"
                       >
                         <span>Abrir sistema</span>
                         <ExternalLink

@@ -163,7 +163,7 @@ export default function SobrePage() {
                 href={portfolioConfig.contact.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 text-xs font-semibold text-[#06130D] transition-opacity hover:opacity-90"
+                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 text-xs font-semibold text-[var(--accent-primary-foreground)] transition-opacity hover:opacity-90"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span>Chamar no WhatsApp</span>

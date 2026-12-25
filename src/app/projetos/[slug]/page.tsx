@@ -124,7 +124,7 @@ export default async function ProjectCasePage({ params }: ProjectPageProps) {
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 text-sm font-semibold text-[#06130D] transition-opacity hover:opacity-90"
+                className="group inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 text-sm font-semibold text-[var(--accent-primary-foreground)] transition-opacity hover:opacity-90"
               >
                 <span>Abrir sistema</span>
                 <ExternalLink className="interactive-arrow h-4 w-4" aria-hidden="true" />

@@ -451,7 +451,7 @@ function VerticeLabApp() {
             />
             <button
               type="submit"
-              className="col-span-2 inline-flex cursor-pointer items-center justify-center rounded-lg bg-[var(--accent-primary)] text-xs font-bold text-[#06130D] hover:opacity-90"
+              className="col-span-2 inline-flex cursor-pointer items-center justify-center rounded-lg bg-[var(--accent-primary)] text-xs font-bold text-[var(--accent-primary-foreground)] hover:opacity-90"
             >
               +
             </button>
@@ -751,7 +751,7 @@ function CommercialRoiLabApp() {
           <button
             type="button"
             onClick={handleGenerateProtocol}
-            className="inline-flex min-h-[42px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 text-xs font-semibold text-[#06130D] transition-opacity hover:opacity-90"
+            className="inline-flex min-h-[42px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 text-xs font-semibold text-[var(--accent-primary-foreground)] transition-opacity hover:opacity-90"
           >
             <span>{protocol ? "Atualizar protocolo" : "Gerar protocolo e resumo"}</span>
           </button>
@@ -833,7 +833,7 @@ export function InteractiveLab() {
               <span
                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
                   active
-                    ? "bg-[var(--accent-primary)] text-[#06130D]"
+                    ? "bg-[var(--accent-primary)] text-[var(--accent-primary-foreground)]"
                     : "border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)]"
                 }`}
               >
