@@ -1,8 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import {
   AlertTriangle,
+  ArrowUpRight,
+  BedDouble,
   CalendarClock,
   Camera,
   Check,
@@ -12,6 +15,7 @@ import {
   FileText,
   Fuel,
   Gauge,
+  Kanban,
   MessageCircle,
   Sparkles,
   Wrench,
@@ -41,6 +45,28 @@ const SYSTEM_THEMES: Record<SystemId, SystemTheme> = {
     spotlight: "rgba(56, 189, 248, 0.14)",
     stageBg:
       "border-sky-500/25 from-slate-950 via-[#0d1321] to-sky-950/60",
+  },
+  casamare: {
+    pillActive:
+      "border-teal-500/45 bg-teal-500/12 text-teal-800 dark:text-teal-300",
+    dot: "bg-teal-500 dark:bg-teal-400",
+    badge:
+      "border-teal-500/35 bg-teal-500/12 text-teal-800 dark:text-teal-300",
+    progressActive: "bg-teal-500 dark:bg-teal-400",
+    spotlight: "rgba(20, 184, 166, 0.14)",
+    stageBg:
+      "border-teal-500/25 from-stone-950 via-[#141715] to-teal-950/55",
+  },
+  rumo: {
+    pillActive:
+      "border-indigo-500/45 bg-indigo-500/12 text-indigo-800 dark:text-indigo-300",
+    dot: "bg-indigo-500 dark:bg-indigo-400",
+    badge:
+      "border-indigo-500/35 bg-indigo-500/12 text-indigo-800 dark:text-indigo-300",
+    progressActive: "bg-indigo-500 dark:bg-indigo-400",
+    spotlight: "rgba(99, 102, 241, 0.14)",
+    stageBg:
+      "border-indigo-500/25 from-slate-950 via-[#101325] to-indigo-950/60",
   },
   vertice: {
     pillActive:
@@ -166,6 +192,103 @@ function ProductPreview({ id }: { id: SystemId }) {
             Passaporte de Revenda PDF • Score 94%
           </span>
           <span className="font-mono text-[10px] text-sky-300">53+ carros + 109 FIPE</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (id === "casamare") {
+    return (
+      <div className="space-y-3 text-slate-100">
+        <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+          <div className="flex items-center gap-2">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-500/20 text-teal-300 ring-1 ring-teal-400/30">
+              <BedDouble className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <div>
+              <p className="font-display text-xs font-bold leading-none">Casa Maré • Hotel Boutique</p>
+              <p className="mt-0.5 font-mono text-[10px] text-slate-400">Visão Hóspede + Recepção (/entrar)</p>
+            </div>
+          </div>
+          <span className="rounded-full bg-teal-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-teal-300">
+            RES-2026-0041
+          </span>
+        </div>
+
+        <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
+          <div className="flex items-center justify-between text-[11px]">
+            <span className="font-semibold text-white">Suíte Mar Panorâmica</span>
+            <span className="font-mono text-[10px] text-teal-300 tabular-nums">3 noites • Café incluso</span>
+          </div>
+          <div className="mt-2.5 grid grid-cols-7 gap-1 text-center font-mono text-[9px] tabular-nums">
+            {["12", "13", "14", "15", "16", "17", "18"].map((day, idx) => (
+              <div
+                key={day}
+                className={`rounded py-1 ${
+                  idx >= 2 && idx <= 4
+                    ? "border border-teal-400/50 bg-teal-500/25 font-bold text-white"
+                    : idx === 1
+                      ? "bg-white/5 text-slate-500 line-through"
+                      : "bg-white/[0.04] text-slate-300"
+                }`}
+              >
+                {day}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2 font-mono text-[10px]">
+          <div className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-2 text-slate-300">
+            Timeline 7 dias na recepção
+          </div>
+          <div className="rounded-lg border border-teal-500/30 bg-teal-500/15 px-2.5 py-2 text-teal-300">
+            Voucher imprimível pronto
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (id === "rumo") {
+    return (
+      <div className="space-y-3 text-slate-100">
+        <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+          <div className="flex items-center gap-2">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-500/20 text-indigo-300 ring-1 ring-indigo-400/30">
+              <Kanban className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <div>
+              <p className="font-display text-xs font-bold leading-none">Rumo CRM • Funil Comercial</p>
+              <p className="mt-0.5 font-mono text-[10px] text-slate-400">Kanban 4 etapas + Proposta WhatsApp</p>
+            </div>
+          </div>
+          <span className="rounded-full bg-indigo-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-indigo-300">
+            4 etapas
+          </span>
+        </div>
+
+        <div className="grid grid-cols-3 gap-2 font-mono text-[10px]">
+          <div className="rounded-xl border border-white/10 bg-white/[0.04] p-2.5">
+            <span className="text-slate-400">Novo Lead</span>
+            <p className="mt-1 font-sans text-[11px] font-semibold text-white">Clínica Sol</p>
+            <p className="mt-0.5 text-indigo-300 tabular-nums">R$ 2.800</p>
+          </div>
+          <div className="rounded-xl border border-indigo-400/35 bg-indigo-500/15 p-2.5">
+            <span className="text-indigo-200">Orçamento</span>
+            <p className="mt-1 font-sans text-[11px] font-semibold text-white">Auto Center</p>
+            <p className="mt-0.5 text-white tabular-nums">R$ 4.200</p>
+          </div>
+          <div className="rounded-xl border border-emerald-400/30 bg-emerald-500/12 p-2.5">
+            <span className="text-emerald-300">Fechado</span>
+            <p className="mt-1 font-sans text-[11px] font-semibold text-white">Studio Bela</p>
+            <p className="mt-0.5 text-emerald-200 tabular-nums">R$ 3.500</p>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-[11px]">
+          <span className="text-slate-300">Proposta pronta para WhatsApp</span>
+          <span className="font-mono text-[10px] text-emerald-300">wa.me preenchido →</span>
         </div>
       </div>
     );
@@ -432,7 +555,7 @@ export function ProjectsShowcase() {
     <div
       role="region"
       aria-roledescription="carousel"
-      aria-label="Vitrine de projetos ao vivo"
+      aria-label="Vitrine de projetos"
       tabIndex={0}
       onKeyDown={handleKeyDown}
       className="mt-8 outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]/50 focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg)]"
@@ -600,23 +723,31 @@ export function ProjectsShowcase() {
                         rel="noopener noreferrer"
                         className="group inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 text-sm font-semibold text-[#06130D] transition-opacity hover:opacity-90"
                       >
-                        <span>Abrir demo ao vivo</span>
+                        <span>Abrir sistema</span>
                         <ExternalLink
                           className="interactive-arrow h-4 w-4 shrink-0"
                           aria-hidden="true"
                         />
                       </a>
 
-                      <a
-                        href={system.whatsappFallbackUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]/60"
+                      <Link
+                        href={`/projetos/${system.slug}`}
+                        className="group inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]/60"
                       >
-                        <MessageCircle className="h-4 w-4 shrink-0 text-[var(--accent-primary)]" aria-hidden="true" />
-                        <span>Quero um projeto assim</span>
-                      </a>
+                        <span>Estudo de caso</span>
+                        <ArrowUpRight className="interactive-arrow h-4 w-4 shrink-0 text-[var(--accent-primary)]" aria-hidden="true" />
+                      </Link>
                     </div>
+
+                    <a
+                      href={system.whatsappFallbackUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 self-start font-mono text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-primary)]"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[var(--accent-primary)]" aria-hidden="true" />
+                      <span>Quero um projeto parecido no WhatsApp</span>
+                    </a>
                   </div>
                 </div>
               </SpotlightCard>

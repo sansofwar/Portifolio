@@ -245,7 +245,7 @@ function PulsoMiniSimulator() {
           </div>
 
           <span className="font-mono text-[10px] text-[var(--text-muted)]">
-            Teste a baixa automática ao vivo
+            Teste a baixa automática agora
           </span>
         </div>
       </div>
@@ -301,7 +301,7 @@ export function SystemsBentoGrid() {
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-primary)] transition-opacity hover:opacity-85"
             >
-              <span>{vertice.url ? "Abrir demo ao vivo" : "Quero um sistema assim"}</span>
+              <span>{vertice.url ? "Abrir demonstração" : "Quero um sistema assim"}</span>
               <ArrowUpRight className="interactive-arrow h-4 w-4" aria-hidden="true" />
             </a>
           </div>
@@ -351,7 +351,7 @@ export function SystemsBentoGrid() {
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-primary)] transition-opacity hover:opacity-85"
             >
-              <span>{aura.url ? "Abrir demo ao vivo" : "Quero um sistema assim"}</span>
+              <span>{aura.url ? "Abrir demonstração" : "Quero um sistema assim"}</span>
               <ArrowUpRight className="interactive-arrow h-4 w-4" aria-hidden="true" />
             </a>
           </div>
@@ -398,7 +398,7 @@ export function SystemsBentoGrid() {
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-primary)] transition-opacity hover:opacity-85"
               >
-                <span>{pulso.url ? "Abrir demo ao vivo" : "Quero um sistema assim"}</span>
+                <span>{pulso.url ? "Abrir demonstração" : "Quero um sistema assim"}</span>
                 <ArrowUpRight className="interactive-arrow h-4 w-4" aria-hidden="true" />
               </a>
             </div>

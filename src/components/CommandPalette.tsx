@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   ArrowUpRight,
   Check,
@@ -32,6 +33,7 @@ export function openCommandPalette() {
 }
 
 export function CommandPalette() {
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -43,58 +45,68 @@ export function CommandPalette() {
       {
         id: "nav-topo",
         group: "Navegação",
-        label: "Início",
-        hint: "#topo",
+        label: "Início (GET /)",
+        hint: "/",
         keywords: "inicio hero topo samuel",
         kind: "nav",
-        href: "#topo",
+        href: "/",
       },
       {
-        id: "nav-especialidade",
+        id: "nav-sobre",
         group: "Navegação",
-        label: "Gargalos & Serviços GS Group",
-        hint: "#especialidade",
-        keywords: "especialidade gargalo servicos gs group planilhas",
+        label: "Sobre Samuel Vitor & GS Group",
+        hint: "/sobre",
+        keywords: "sobre trajetoria industria ti gs group gabriel victor",
         kind: "nav",
-        href: "#especialidade",
+        href: "/sobre",
+      },
+      {
+        id: "nav-api-docs",
+        group: "Navegação",
+        label: "Documentação da API REST",
+        hint: "/api-docs",
+        keywords: "api docs endpoints rest curl json profile projects health contact",
+        kind: "nav",
+        href: "/api-docs",
       },
       {
         id: "nav-sistemas",
         group: "Navegação",
-        label: "Sistemas ao vivo (Bento Grid)",
-        hint: "#sistemas",
-        keywords: "sistemas vertice os aura agenda pulso estoque bento demos",
+        label: "Projetos & Vitrine de Sistemas",
+        hint: "/#sistemas",
+        keywords: "sistemas projetos casa mare rumo crm vertice os aura agenda pulso estoque norteclima odo demos",
         kind: "nav",
-        href: "#sistemas",
+        href: "/#sistemas",
       },
       {
         id: "nav-laboratorio",
         group: "Navegação",
-        label: "Laboratório, Flip OS & PHP",
-        hint: "#laboratorio",
-        keywords: "laboratorio flip os gabriel hama sakis php github",
+        label: "Laboratório, Explorador API & Flip OS",
+        hint: "/#laboratorio",
+        keywords: "laboratorio api rest endpoints curl flip os gabriel hama sakis php github",
         kind: "nav",
-        href: "#laboratorio",
-      },
-      {
-        id: "nav-processo",
-        group: "Navegação",
-        label: "Como funciona (3 passos)",
-        hint: "#processo",
-        keywords: "processo passos como funciona",
-        kind: "nav",
-        href: "#processo",
+        href: "/#laboratorio",
       },
       {
         id: "nav-contato",
         group: "Navegação",
-        label: "Contato & Fechamento",
-        hint: "#contato",
-        keywords: "contato whatsapp email github",
+        label: "Contato & POST /api/contact",
+        hint: "/#contato",
+        keywords: "contato whatsapp email github post",
         kind: "nav",
-        href: "#contato",
+        href: "/#contato",
       },
     ];
+
+    const caseItems: PaletteAction[] = portfolioConfig.gsGroup.systems.map((sys) => ({
+      id: `case-${sys.slug}`,
+      group: "Estudos de caso",
+      label: `Estudo de caso: ${sys.name}`,
+      hint: `/projetos/${sys.slug}`,
+      keywords: `${sys.name} ${sys.segment} estudo caso projeto ${sys.slug}`,
+      kind: "nav",
+      href: `/projetos/${sys.slug}`,
+    }));
 
     const demoItems: PaletteAction[] = portfolioConfig.gsGroup.systems.map((sys) => ({
       id: `demo-${sys.id}`,
@@ -143,7 +155,7 @@ export function CommandPalette() {
       },
     ];
 
-    return [...navItems, ...demoItems, ...contactItems];
+    return [...navItems, ...caseItems, ...demoItems, ...contactItems];
   }, [copiedEmail]);
 
   const filtered = useMemo(() => {
@@ -157,17 +169,21 @@ export function CommandPalette() {
     );
   }, [actions, query]);
 
-  const runAction = useCallback((action: PaletteAction) => {
-    if (action.kind === "nav" && action.href) {
-      setOpen(false);
-      const target = document.querySelector(action.href);
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth" });
-      } else {
-        window.location.hash = action.href;
+  const runAction = useCallback(
+    (action: PaletteAction) => {
+      if (action.kind === "nav" && action.href) {
+        setOpen(false);
+        if (action.href.startsWith("/#") && window.location.pathname === "/") {
+          const hash = action.href.slice(1);
+          const target = document.querySelector(hash);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth" });
+            return;
+          }
+        }
+        router.push(action.href);
+        return;
       }
-      return;
-    }
 
     if (action.kind === "external" && action.href) {
       setOpen(false);
@@ -196,7 +212,9 @@ export function CommandPalette() {
       }
       setOpen(false);
     }
-  }, []);
+  },
+  [router]
+  );
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {

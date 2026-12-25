@@ -23,7 +23,8 @@ export interface GsSystemMetric {
 }
 
 export interface GsSystemItem {
-  id: "odo" | "vertice" | "aura" | "pulso" | "norteclima";
+  id: "odo" | "casamare" | "rumo" | "vertice" | "aura" | "pulso" | "norteclima";
+  slug: string;
   code: string;
   badge: string;
   name: string;
@@ -88,16 +89,17 @@ export const portfolioConfig = {
     githubUrl: "https://github.com/sansofwar",
   },
   navLinks: [
-    { label: "Especialidade", href: "#especialidade" },
-    { label: "Projetos", href: "#sistemas" },
-    { label: "Laboratório", href: "#laboratorio" },
-    { label: "Processo", href: "#processo" },
-    { label: "Contato", href: "#contato" },
+    { label: "Projetos", href: "/#sistemas" },
+    { label: "Laboratório", href: "/#laboratorio" },
+    { label: "API Docs", href: "/api-docs" },
+    { label: "Sobre", href: "/sobre" },
+    { label: "Contato", href: "/#contato" },
   ],
   heroProofs: [
     {
-      title: "5 apps e sistemas ao vivo",
-      description: "Odô com IA, Vértice OS, Aura Agenda, Pulso Estoque e NorteClima prontos para testar.",
+      title: "7 produtos prontos para testar",
+      description:
+        "Odô com IA, Casa Maré, Rumo CRM, Vértice OS, Aura Agenda, Pulso Estoque e NorteClima.",
     },
     {
       title: "100% sob medida e código próprio",
@@ -214,6 +216,7 @@ export const portfolioConfig = {
     systems: [
       {
         id: "odo",
+        slug: "odo",
         code: "01",
         badge: "Carro-chefe • PWA iOS + Android",
         name: "Odô",
@@ -237,9 +240,60 @@ export const portfolioConfig = {
         ),
       },
       {
-        id: "vertice",
+        id: "casamare",
+        slug: "casa-mare",
         code: "02",
-        badge: "Demo interativa ao vivo",
+        badge: "Hotelaria & Reservas",
+        name: "Casa Maré",
+        subtitle: "Hotel Boutique, Motor de Reservas & Recepção",
+        segment: "Hotéis Boutique & Pousadas",
+        painHook:
+          "Reservas diretas sem comissão de intermediários, calendário sem choque de datas e linha do tempo de ocupação para a recepção.",
+        metrics: [
+          { label: "Visões", value: "Hóspede/Gestor" },
+          { label: "Reserva", value: "RES-YYYY" },
+          { label: "Recepção", value: "Timeline 7d" },
+        ],
+        deliverables: [
+          "Vitrine editorial com calendário interativo que bloqueia datas ocupadas automaticamente",
+          "Código de reserva RES-YYYY-NNNN com consulta pública e voucher imprimível",
+          "Tela /entrar com alternância entre Visão Hóspede e Painel da Recepção",
+        ],
+        url: readOptionalUrl(process.env.NEXT_PUBLIC_CASA_MARE_URL) ?? "https://casa-mare-gs.vercel.app",
+        whatsappFallbackUrl: buildWhatsAppUrl(
+          "Olá, Samuel! Vi o sistema Casa Maré no seu portfólio e quero conversar sobre um sistema de reservas sob medida."
+        ),
+      },
+      {
+        id: "rumo",
+        slug: "rumo-crm",
+        code: "03",
+        badge: "CRM & Orçamentos",
+        name: "Rumo CRM",
+        subtitle: "Mini-CRM Comercial & Propostas no WhatsApp",
+        segment: "Equipes Comerciais & Serviços",
+        painHook:
+          "Tire os leads do caderno e das conversas soltas: organize o funil em Kanban e envie orçamentos prontos pelo WhatsApp em segundos.",
+        metrics: [
+          { label: "Funil", value: "Kanban 4 etapas" },
+          { label: "Proposta", value: "WhatsApp" },
+          { label: "Painel", value: "KPIs reais" },
+        ],
+        deliverables: [
+          "Funil Kanban interativo (Novo Lead, Em Contato, Orçamento Enviado e Fechado)",
+          "Gerador rápido de orçamento com itens, desconto e envio formatado via wa.me",
+          "Indicadores no topo com total no funil, taxa de conversão e ticket médio",
+        ],
+        url: readOptionalUrl(process.env.NEXT_PUBLIC_RUMO_CRM_URL) ?? "http://localhost:3009",
+        whatsappFallbackUrl: buildWhatsAppUrl(
+          "Olá, Samuel! Vi o Rumo CRM no seu portfólio e quero um funil comercial assim para minha equipe."
+        ),
+      },
+      {
+        id: "vertice",
+        slug: "vertice-os",
+        code: "04",
+        badge: "Demo interativa",
         name: "Vértice OS",
         subtitle: "Gestão de Ordens de Serviço & Bancada",
         segment: "Assistências Técnicas & Oficinas",
@@ -262,8 +316,9 @@ export const portfolioConfig = {
       },
       {
         id: "aura",
-        code: "03",
-        badge: "Demo interativa ao vivo",
+        slug: "aura-agenda",
+        code: "05",
+        badge: "Demo interativa",
         name: "Aura Agenda",
         subtitle: "Agendamento Online & Painel da Recepção",
         segment: "Clínicas, Estéticas & Salões",
@@ -286,8 +341,9 @@ export const portfolioConfig = {
       },
       {
         id: "pulso",
-        code: "04",
-        badge: "Demo interativa ao vivo",
+        slug: "pulso-estoque",
+        code: "06",
+        badge: "Demo interativa",
         name: "Pulso Estoque",
         subtitle: "Controle de Estoque, Pedidos & Reposição",
         segment: "Comércios, Distribuidoras & Lojas",
@@ -310,15 +366,16 @@ export const portfolioConfig = {
       },
       {
         id: "norteclima",
-        code: "05",
-        badge: "Demo interativa ao vivo",
+        slug: "norteclima",
+        code: "07",
+        badge: "Landing & Simulador",
         name: "NorteClima",
         subtitle: "Landing Page Comercial & Simulador ORC",
         segment: "Climatização, Elétrica & Serviços Locais",
         painHook:
           "Transforme visitantes do Google e Instagram em pedidos qualificados no WhatsApp com faixa estimada na hora.",
         metrics: [
-          { label: "Estimativa", value: "Tempo real" },
+          { label: "Estimativa", value: "Na hora" },
           { label: "Registro", value: "ORC-YYYY" },
           { label: "Layout", value: "Bento Grid" },
         ],
@@ -360,7 +417,8 @@ export const portfolioConfig = {
       {
         label: "GS Group",
         status: "Ativo",
-        detail: "Evoluindo sistemas sob medida (Vértice OS, Aura Agenda, Pulso Estoque) e sites de alta conversão.",
+        detail:
+          "Evoluindo sistemas sob medida (Casa Maré, Rumo CRM, Vértice OS, Aura Agenda e Pulso Estoque) e sites de conversão.",
         accent: "emerald" as const,
       },
       {

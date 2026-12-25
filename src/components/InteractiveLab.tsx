@@ -12,13 +12,15 @@ import {
   Plus,
   RotateCcw,
   Sparkles,
+  Terminal,
   Trash2,
   Wrench,
 } from "lucide-react";
 import { buildWhatsAppUrl } from "@/config/portfolio";
+import { RestApiExplorer } from "./RestApiExplorer";
 import { SpotlightCard } from "./SpotlightCard";
 
-type LabTabId = "odo" | "vertice" | "roi";
+type LabTabId = "api" | "odo" | "vertice" | "roi";
 
 function formatBRL(value: number): string {
   return value.toLocaleString("pt-BR", {
@@ -104,7 +106,7 @@ function OdoLabApp() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-wider text-sky-500">
-              VW Polo 200 TSI • Semáforo ao vivo
+              VW Polo 200 TSI • Semáforo de revisões
             </p>
             <p className="mt-0.5 font-mono text-2xl font-extrabold text-[var(--text-primary)] tabular-nums">
               {odometerKm.toLocaleString("pt-BR")} km
@@ -562,7 +564,7 @@ function CommercialRoiLabApp() {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Clipboard unavailable.
+      setCopied(false);
     }
   }
 
@@ -777,15 +779,21 @@ const LAB_TABS: ReadonlyArray<{
   Icon: typeof Gauge;
 }> = [
   {
+    id: "api",
+    label: "API REST • Endpoints",
+    caption: "Consultas JSON reais + curl",
+    Icon: Terminal,
+  },
+  {
     id: "odo",
     label: "Odô • Semáforo & km/L",
-    caption: "Recálculo ao vivo + Copiloto IA",
+    caption: "Recálculo por km + Copiloto IA",
     Icon: Gauge,
   },
   {
     id: "vertice",
     label: "Vértice OS • Fluxo & SLA",
-    caption: "Status + orçamento em tempo real",
+    caption: "Status + orçamento técnico",
     Icon: Wrench,
   },
   {
@@ -797,14 +805,14 @@ const LAB_TABS: ReadonlyArray<{
 ];
 
 export function InteractiveLab() {
-  const [activeTab, setActiveTab] = useState<LabTabId>("odo");
+  const [activeTab, setActiveTab] = useState<LabTabId>("api");
 
   return (
     <SpotlightCard className="mt-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
       <div
         role="tablist"
-        aria-label="Mini-aplicações interativas do laboratório"
-        className="grid grid-cols-1 gap-2 sm:grid-cols-3"
+        aria-label="Módulos interativos do laboratório"
+        className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4"
       >
         {LAB_TABS.map((tab) => {
           const Icon = tab.Icon;
@@ -845,6 +853,7 @@ export function InteractiveLab() {
       </div>
 
       <div key={activeTab} className="panel-enter mt-5">
+        {activeTab === "api" && <RestApiExplorer />}
         {activeTab === "odo" && <OdoLabApp />}
         {activeTab === "vertice" && <VerticeLabApp />}
         {activeTab === "roi" && <CommercialRoiLabApp />}

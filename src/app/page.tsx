@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -6,14 +7,18 @@ import {
   Layers,
   MessageCircle,
   Radio,
+  Terminal,
 } from "lucide-react";
 import { BottleneckSelector } from "@/components/BottleneckSelector";
-import { CommandPalette } from "@/components/CommandPalette";
+import { BrandEmblem } from "@/components/BrandEmblem";
+import { CommandPaletteLoader } from "@/components/CommandPaletteLoader";
+import { ContactForm } from "@/components/ContactForm";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { FlipOsCard } from "@/components/FlipOsCard";
 import { Header } from "@/components/Header";
 import { HeroShortcutButton } from "@/components/HeroShortcutButton";
 import { InteractiveLab } from "@/components/InteractiveLab";
+import { NeuralBackground } from "@/components/NeuralBackground";
 import { ProjectsShowcase } from "@/components/ProjectsShowcase";
 import { ReadingProgressBar } from "@/components/ReadingProgressBar";
 import { ScrollReveal } from "@/components/ScrollReveal";
@@ -26,52 +31,41 @@ export default function HomePage() {
   return (
     <div id="topo" className="relative min-h-screen bg-[var(--bg)] text-[var(--text-primary)]">
       <ReadingProgressBar />
-      <CommandPalette />
+      <CommandPaletteLoader />
       <Header />
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[560px] overflow-hidden"
-      >
-        <div className="hero-grid-bg absolute inset-0 opacity-45" />
-        <div
-          className="absolute -top-28 left-1/2 h-[380px] w-[720px] -translate-x-1/2 rounded-full blur-3xl"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(16,185,129,0.16) 0%, rgba(99,102,241,0.10) 48%, transparent 72%)",
-          }}
-        />
-      </div>
+      <NeuralBackground />
 
       <main className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <section className="pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-18">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
               <span className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-primary)]/35 bg-[var(--accent-primary-soft)] px-3 py-1 font-mono text-[11px] font-medium tracking-wide text-[var(--accent-primary)]">
                 <span className="relative flex h-2 w-2">
                   <span className="live-pulse-ring absolute inline-flex h-full w-full rounded-full bg-[var(--accent-primary)]" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent-primary)]" />
                 </span>
-                Aberto para novos projetos • GS Group
+                Disponível para projetos • GS Group
               </span>
 
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
-                Sistemas Web Sob Medida &amp; Sites de Alta Conversão
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2.5">
-              <div
-                aria-hidden="true"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] font-display text-sm font-extrabold tracking-tight text-[var(--text-primary)]"
+              <Link
+                href="/api-docs"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)]/90 px-3 py-1 font-mono text-[11px] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)]/60 hover:text-[var(--text-primary)]"
               >
-                {portfolioConfig.monogram}
-              </div>
-              <p className="font-mono text-xs text-[var(--text-secondary)]">
-                <strong className="font-semibold text-[var(--text-primary)]">Samuel Vitor</strong>,
-                Fundador &amp; CEO da GS Group
-              </p>
+                <span className="font-bold text-emerald-600 dark:text-emerald-400">GET</span>
+                <span>/api</span>
+                <span className="text-[var(--accent-primary)]">200 OK</span>
+              </Link>
             </div>
+
+            <Link
+              href="/sobre"
+              className="group inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)]/80 px-3 py-1 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)]/60 hover:text-[var(--text-primary)]"
+            >
+              <strong className="font-semibold text-[var(--text-primary)]">Samuel Vitor</strong>
+              <span className="text-[var(--text-muted)]">/</span>
+              <span>Fundador &amp; CEO</span>
+              <ArrowUpRight className="interactive-arrow h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
+            </Link>
           </div>
 
           <h1 className="mt-6 max-w-5xl font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] text-[var(--text-primary)] sm:text-4xl lg:text-[46px] xl:text-[50px]">
@@ -104,11 +98,19 @@ export default function HomePage() {
 
             <a
               href="#sistemas"
-              className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors duration-200 hover:border-[var(--accent-primary)]/60 hover:bg-[var(--surface-elevated)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors duration-200 hover:border-[var(--accent-primary)]/60 hover:bg-[var(--surface-elevated)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
             >
               <Layers className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
-              <span>Explorar sistemas ao vivo</span>
+              <span>Explorar projetos</span>
             </a>
+
+            <Link
+              href="/api-docs"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)]/80 px-4 py-2.5 font-mono text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)]/60 hover:text-[var(--text-primary)]"
+            >
+              <Terminal className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
+              <span>API Docs</span>
+            </Link>
 
             <HeroShortcutButton />
           </div>
@@ -152,20 +154,25 @@ export default function HomePage() {
 
         <section
           id="sistemas"
-          className="scroll-mt-20 border-t border-[var(--border)] py-16 sm:py-24"
+          className="cv-auto scroll-mt-20 border-t border-[var(--border)] py-16 sm:py-24"
         >
           <ScrollReveal>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-primary)]">
-                  02 / PROJETOS &amp; VITRINE SAAS
-                </p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-primary)]">
+                    02 / PROJETOS &amp; SISTEMAS
+                  </p>
+                  <span className="rounded bg-emerald-500/12 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
+                    GET /api/projects
+                  </span>
+                </div>
                 <h2 className="mt-3 max-w-3xl font-display text-3xl font-extrabold leading-tight tracking-[-0.02em] text-[var(--text-primary)] sm:text-4xl">
-                  Produtos reais no ar: navegue pelas 5 aplicações ao vivo.
+                  Produtos reais no ar: navegue pelos 7 projetos prontos para testar.
                 </h2>
                 <p className="mt-3 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
-                  Do app pessoal Odô com IA multimodal aos sistemas sob medida da GS Group. Cada
-                  demo roda com banco de dados real e pode ser testada em 1 clique.
+                  Do app pessoal Odô com IA multimodal aos sistemas sob medida da GS Group,
+                  incluindo hotelaria, mini-CRM, OS, agenda, estoque e landing page comercial.
                 </p>
               </div>
 
@@ -186,18 +193,19 @@ export default function HomePage() {
 
         <section
           id="laboratorio"
-          className="scroll-mt-20 border-t border-[var(--border)] py-16 sm:py-24"
+          className="cv-auto scroll-mt-20 border-t border-[var(--border)] py-16 sm:py-24"
         >
           <ScrollReveal>
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-indigo)]">
               03 / LABORATÓRIO INTERATIVO &amp; PROJETOS AUTORAIS
             </p>
             <h2 className="mt-3 max-w-3xl font-display text-3xl font-extrabold leading-tight tracking-[-0.02em] text-[var(--text-primary)] sm:text-4xl">
-              Experimente 3 fluxos reais agora, direto no navegador.
+              Explore a API REST do portfólio e 3 simuladores no navegador.
             </h2>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
-              Teste o recálculo de revisões do Odô, a bancada do Vértice OS e o simulador comercial
-              de ROI sem sair da página. Logo abaixo, projetos autorais e código aberto.
+              Consulte endpoints REST reais sob demanda com comando curl pronto, ou teste os
+              fluxos do Odô, do Vértice OS e do simulador comercial. Logo abaixo, projetos autorais
+              e código aberto.
             </p>
 
             <InteractiveLab />
@@ -237,15 +245,24 @@ export default function HomePage() {
                       ))}
                     </ul>
 
-                    <a
-                      href={portfolioConfig.lab.phpApp.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-indigo)] transition-opacity hover:opacity-85"
-                    >
-                      <span>Ver repositório no GitHub</span>
-                      <ArrowUpRight className="interactive-arrow h-4 w-4" aria-hidden="true" />
-                    </a>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <Link
+                        href="/projetos/gerenciador-vida-php"
+                        className="group inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--accent-indigo)]"
+                      >
+                        <span>Estudo de caso</span>
+                        <ArrowUpRight className="interactive-arrow h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
+                      <a
+                        href={portfolioConfig.lab.phpApp.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-indigo)] transition-opacity hover:opacity-85"
+                      >
+                        <span>GitHub</span>
+                        <ArrowUpRight className="interactive-arrow h-4 w-4" aria-hidden="true" />
+                      </a>
+                    </div>
                   </div>
                 </div>
               </SpotlightCard>
@@ -298,7 +315,7 @@ export default function HomePage() {
 
         <section
           id="processo"
-          className="scroll-mt-20 border-t border-[var(--border)] py-16 sm:py-24"
+          className="cv-auto scroll-mt-20 border-t border-[var(--border)] py-16 sm:py-24"
         >
           <ScrollReveal>
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-primary)]">
@@ -328,66 +345,71 @@ export default function HomePage() {
 
         <section
           id="contato"
-          className="scroll-mt-20 border-t border-[var(--border)] py-16 sm:py-24"
+          className="cv-auto scroll-mt-20 border-t border-[var(--border)] py-16 sm:py-24"
         >
           <ScrollReveal>
-            <SpotlightCard className="border-[var(--accent-primary)]/45 bg-[var(--surface-elevated)] p-7 sm:p-11">
-              <div className="max-w-2xl">
-                <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-primary)]">
-                  PRÓXIMO PASSO
-                </p>
-                <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-[-0.02em] text-[var(--text-primary)] sm:text-4xl">
-                  Pronto para tirar seu site ou sistema do papel?
-                </h2>
-                <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
-                  Me conte em 2 linhas o que você precisa. Respondo direto no WhatsApp para
-                  entendermos seu cenário sem compromisso.
-                </p>
-              </div>
+            <SpotlightCard className="border-[var(--accent-primary)]/45 bg-[var(--surface-elevated)] p-6 sm:p-10">
+              <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+                <div className="flex flex-col justify-between space-y-6 lg:col-span-5">
+                  <div>
+                    <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-primary)]">
+                      PRÓXIMO PASSO
+                    </p>
+                    <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-[-0.02em] text-[var(--text-primary)] sm:text-4xl">
+                      Pronto para tirar seu site ou sistema do papel?
+                    </h2>
+                    <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
+                      Envie pelo formulário ao lado para receber um protocolo na hora ou chame
+                      direto no WhatsApp para conversarmos sem compromisso.
+                    </p>
+                  </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <a
-                  href={portfolioConfig.contact.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2.5 rounded-lg bg-[var(--accent-primary)] px-6 py-3.5 text-sm font-semibold text-[#06130D] transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
-                >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  <span>Chamar no WhatsApp ({portfolioConfig.contact.whatsappDisplay})</span>
-                  <ArrowUpRight className="interactive-arrow h-4 w-4" aria-hidden="true" />
-                </a>
+                  <div className="flex flex-col gap-3">
+                    <a
+                      href={portfolioConfig.contact.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-lg bg-[var(--accent-primary)] px-5 py-3 text-sm font-semibold text-[#06130D] transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
+                    >
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                      <span>WhatsApp ({portfolioConfig.contact.whatsappDisplay})</span>
+                      <ArrowUpRight className="interactive-arrow h-4 w-4" aria-hidden="true" />
+                    </a>
 
-                <a
-                  href={portfolioConfig.contact.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-5 py-3.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]/60"
-                >
-                  <Github className="h-4 w-4" aria-hidden="true" />
-                  <span>{portfolioConfig.contact.githubDisplay}</span>
-                  <ArrowUpRight className="interactive-arrow h-4 w-4" aria-hidden="true" />
-                </a>
-              </div>
+                    <a
+                      href={portfolioConfig.contact.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-5 py-3 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]/60"
+                    >
+                      <Github className="h-4 w-4" aria-hidden="true" />
+                      <span>{portfolioConfig.contact.githubDisplay}</span>
+                      <ArrowUpRight className="interactive-arrow h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </div>
 
-              <div className="mt-7 flex flex-col gap-3 border-t border-[var(--border)] pt-6 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
-                    Prefere e-mail?
-                  </p>
-                  <p className="mt-0.5 font-mono text-sm font-medium text-[var(--text-primary)]">
-                    {portfolioConfig.contact.email}
-                  </p>
+                  <div className="border-t border-[var(--border)] pt-5">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                      Prefere e-mail?
+                    </p>
+                    <p className="mt-0.5 font-mono text-sm font-medium text-[var(--text-primary)]">
+                      {portfolioConfig.contact.email}
+                    </p>
+                    <div className="mt-3 flex flex-wrap items-center gap-2.5">
+                      <CopyEmailButton email={portfolioConfig.contact.email} />
+                      <a
+                        href={portfolioConfig.contact.mailtoUrl}
+                        className="group inline-flex min-h-[38px] items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 py-2 font-mono text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)]/60 hover:text-[var(--text-primary)]"
+                      >
+                        <span>Abrir e-mail</span>
+                        <ArrowUpRight className="interactive-arrow h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    </div>
+                  </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3">
-                  <CopyEmailButton email={portfolioConfig.contact.email} />
-                  <a
-                    href={portfolioConfig.contact.mailtoUrl}
-                    className="group inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 py-2 font-mono text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)]/60 hover:text-[var(--text-primary)]"
-                  >
-                    <span>Enviar</span>
-                    <ArrowUpRight className="interactive-arrow h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
+                <div className="lg:col-span-7">
+                  <ContactForm />
                 </div>
               </div>
             </SpotlightCard>
@@ -396,11 +418,17 @@ export default function HomePage() {
       </main>
 
       <footer className="border-t border-[var(--border)]">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 font-mono text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p>
-            Monograma <span className="text-[var(--text-primary)]">{portfolioConfig.monogram}</span>{" "}
-            • © {currentYear} {portfolioConfig.name}
-          </p>
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-8 font-mono text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <div className="flex items-center gap-2.5">
+            <BrandEmblem size="sm" decorative />
+            <span aria-hidden="true" className="text-[var(--border)]">
+              •
+            </span>
+            <p>
+              © {currentYear}{" "}
+              <span className="text-[var(--text-primary)]">{portfolioConfig.name}</span>
+            </p>
+          </div>
           <p>{portfolioConfig.roleShort} • Sistemas sob medida &amp; Sites que vendem</p>
         </div>
       </footer>
